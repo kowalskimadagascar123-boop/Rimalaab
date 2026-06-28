@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#050508">
+<title>RimaLab — Feedback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="feedback.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main class="main" id="main-content"></main>
+</div>
+
+<script src="shared.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (!checkAuth()) return;
+  
+  document.getElementById('sidebar').innerHTML = `
+    <div class="sidebar-logo">🎤 Rima<span>Lab</span></div>
+    <div class="sidebar-user">
+      <div class="avatar">${(APP.user.name||'R')[0].toUpperCase()}</div>
+      <span>${APP.user.name||'Rapper'}</span>
+    </div>
+    <div class="sidebar-nav">
+      <a href="praticar.html" class="nav-item">🎤 Praticar</a>
+      <a href="licoes.html" class="nav-item">📚 Lições</a>
+      <a href="feedback.html" class="nav-item active">📊 Feedback</a>
+      <a href="progresso.html" class="nav-item">📈 Progresso</a>
+      <a href="perfil.html" class="nav-item">👤 Perfil</a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="index.html" class="nav-item">🏠 Início</a>
+    </div>
+  `;
+
+  renderFeedback();
+});
+
+function renderFeedback() {
+  const main = document.getElementById('main-content');
+  if (APP.history.length === 0) {
+    main.innerHTML = `<div style="text-align:center;padding:4rem 0;animation:fadeUp .5s ease">
+      <div style="font-size:3rem;margin-bottom:1rem">📝</div>
+      <h2 style="font-family:var(--font-d);margin-bottom:.5rem">Nenhuma análise ainda</h2>
+      <p style="color:var(--text2);margin-bottom:2rem">Grave uma rima na prática e receba feedback sincero.</p>
+      <a href="praticar.html" class="btn btn-primary">Ir pra Prática</a>
+    </div>`;
+    return;
+  }
+
+  const s = APP.history[0];
+  const sc = s.score >= 70 ? 'good' : s.score >= 40 ? 'ok' : 'bad';
+  const sco = s.score >= 70 ? 'var(--green)' : s.score >= 40 ? 'var(--yellow)' : 'var(--red)';
+  
+  // Mensagem construtiva baseada na nota
+  let msg = '';
+  let msgIcon = '';
+  if (s.score >= 85) { msg = 'Incrível! Você tá mandando muito bem!'; msgIcon = '🏆'; }
+  else if (s.score >= 70) { msg = 'Muito bom! Você tá evoluindo rápido!'; msgIcon = '🔥'; }
+  else if (s.score >= 50) { msg = 'Bom trabalho! Continua praticando que vai ficar fera!'; msgIcon = '💪'; }
+  else if (s.score >= 30) { msg = 'Você tá no caminho! Cada prática te deixa melhor.'; msgIcon = '🎯'; }
+  else { msg = 'Todo mundo começa de algum lugar. O importante é não desistir!'; msgIcon = '🌱'; }
+
+  let fb = '';
+  if (s.goods?.length) fb += `<div class="fb-section"><h3>✅ O que você mandou bem</h3><ul class="fb-list">${s.goods.map(g=>`<li class="fb-item good-pt"><span>👍</span><p>${g}</p></li>`).join('')}</ul></div>`;
+  if (s.improvements?.length) fb += `<div class="fb-section"><h3>⚠️ Onde pode melhorar</h3><ul class="fb-list">${s.improvements.map(g=>`<li class="fb-item improve-pt"><span>🔧</span><p>${g}</p></li>`).join('')}</ul></div>`;
+  if (s.suggestions?.length) fb += `<div class="fb-section"><h3>💡 Dicas pra próxima</h3><ul class="fb-list">${s.suggestions.map(g=>`<li class="fb-item tip-pt"><span>💡</span><p>${g}</p></li>`).join('')}</ul></div>`;
+
+  main.innerHTML = `<div class="feedback-wrap">
+    <div class="page-header">
+      <div class="page-label">Análise da Sua Rima</div>
+      <h1>Feedback Construtivo</h1>
+    </div>
+    
+    <div class="score-message" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.5rem;margin-bottom:1.5rem;text-align:center">
+      <div style="font-size:2.5rem;margin-bottom:.5rem">${msgIcon}</div>
+      <p style="font-family:var(--font-d);font-size:1.1rem;font-weight:600;margin-bottom:.25rem">${msg}</p>
+      <p style="color:var(--text2);font-size:.88rem">Veja abaixo o que analisamos na sua rima:</p>
+    </div>
+    
+    <div class="score-card">
+      <div class="score-ring" style="--s:${s.score}"><span class="num" style="color:${sco}">${s.score}</span><span class="lbl">Nota</span></div>
+      <div class="score-details">
+        <div class="score-row"><span>Rimas encontradas</span><span class="val ${s.rhymePairs>=3?'good':s.rhymePairs>=1?'ok':'bad'}">${s.rhymePairs}</span></div>
+        <div class="score-row"><span>Total de palavras</span><span class="val">${s.totalWords}</span></div>
+        <div class="score-row"><span>Sons diferentes</span><span class="val ${s.uniqueEndings>=4?'good':'ok'}">${s.uniqueEndings}</span></div>
+        <div class="score-row"><span>Data</span><span class="val" style="color:var(--text3)">${s.date}</span></div>
+      </div>
+    </div>
+    
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;margin-bottom:1.5rem">
+      <span style="font-family:var(--font-m);font-size:.68rem;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:.5rem">O que você rimou</span>
+      <p style="color:var(--text2);font-style:italic;line-height:1.7">"${s.text}"</p>
+    </div>
+    
+    ${fb}
+    
+    <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
+      <a href="praticar.html" class="btn btn-primary btn-sm">Praticar de Novo</a>
+      ${APP.history.length>1?'<a href="progresso.html" class="btn btn-ghost btn-sm">Ver Histórico</a>':''}
+    </div>
+  </div>`;
+}
+</script>
+</body>
+</html>

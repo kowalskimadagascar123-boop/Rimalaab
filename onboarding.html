@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#050508">
+<title>RimaLab — Configuração Inicial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+
+<!-- Particles -->
+<div id="particles-container"></div>
+
+<div class="onboarding-container">
+  <div class="ob-card">
+    <div class="ob-progress" id="ob-progress"></div>
+    <div id="ob-content"></div>
+  </div>
+</div>
+
+<!-- TERMS MODAL -->
+<div id="terms-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="terms-icon">📜</div>
+      <h2>Termos de Uso</h2>
+      <p class="terms-subtitle">Sua jornada começa aqui. Leia com atenção!</p>
+      <button class="modal-close" onclick="closeTerms()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="terms-section">
+        <div class="terms-section-icon">🎥</div>
+        <h3>Câmera & Microfone</h3>
+        <p>Você vai se ver na tela enquanto rima e o site vai ouvir sua voz pra analisar cada palavra. Tudo acontece no seu navegador - nada vai pra servidor externo.</p>
+      </div>
+      
+      <div class="terms-section">
+        <div class="terms-section-icon">🔒</div>
+        <h3>Privacidade Total</h3>
+        <ul>
+          <li><span class="check">✓</span> Processamento 100% local no seu dispositivo</li>
+          <li><span class="check">✓</span> Nenhum áudio ou vídeo sai do seu navegador</li>
+          <li><span class="check">✓</span> Transcrições geradas automaticamente pela IA local</li>
+          <li><span class="check">✓</span> Seu progresso fica salvo só aqui, na sua máquina</li>
+        </ul>
+      </div>
+      
+      <div class="terms-section">
+        <div class="terms-section-icon">💬</div>
+        <h3>Feedback Sincero</h3>
+        <p>O sistema analisa suas rimas e te dá feedback construtivo. Não vamos te elogiar quando você erra, nem te criticar quando você acerta. É real, é justo, é pra te fazer evoluir.</p>
+      </div>
+      
+      <div class="terms-section">
+        <div class="terms-section-icon">⚡</div>
+        <h3>Uso Responsável</h3>
+        <ul>
+          <li><span class="check">✓</span> Você é responsável pelo que fala nas rimas</li>
+          <li><span class="check">✓</span> Site feito pra fins educacionais e de entretenimento</li>
+          <li><span class="check">✓</span> Recomendado pra maiores de 13 anos</li>
+          <li><span class="check">✓</span> Respeite os outros nas batalhas e desafios</li>
+        </ul>
+      </div>
+      
+      <div class="terms-section">
+        <div class="terms-section-icon">🚀</div>
+        <h3>Limitações Técnicas</h3>
+        <p>O reconhecimento de voz funciona melhor no Chrome. Se usar outro navegador, pode ter algumas limitações. Mas não deixa isso te parar - o importante é praticar!</p>
+      </div>
+      
+      <div class="terms-highlight">
+        <p><strong>Ao aceitar, você concorda com tudo isso e autoriza o uso da câmera e microfone pra treinar suas rimas. Bora evoluir juntos?</strong></p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <label class="terms-check">
+        <input type="checkbox" id="terms-cb" onchange="document.getElementById('btn-accept').disabled=!this.checked">
+        <span>Li e concordo com os <strong>Termos de Uso</strong> e autorizo o acesso à câmera e microfone.</span>
+      </label>
+      <button class="btn btn-primary btn-accept-terms" id="btn-accept" disabled onclick="acceptTerms()">Aceitar e Começar a Jornada →</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="shared.js"></script>
+<script>
+const OB_STEPS = [
+  { num:'Passo 1 de 7', title:'Bem-vindo ao RimaLab! 🎤', desc:'Antes de começar, deixa eu te contar uma coisa: rimar é uma das habilidades mais poderosas que existe. É arte, é expressão, é liberdade. E você tá no lugar certo pra dominar isso.', type:'welcome', field:null },
+  { num:'Passo 2 de 7', title:'Em qual dispositivo você está?', desc:'Vamos otimizar a experiência pro seu dispositivo. Não se preocupa, funciona em todos!', type:'options', field:'device', options:[
+    {value:'android',icon:'🤖',title:'Android',desc:'Celular Android'},
+    {value:'iphone',icon:'📱',title:'iPhone',desc:'Celular Apple'},
+    {value:'tablet',icon:'📲',title:'Tablet',desc:'Tablet ou iPad'},
+    {value:'computer',icon:'💻',title:'Computador',desc:'Desktop ou notebook'}
+  ]},
+  { num:'Passo 3 de 7', title:'Como podemos te chamar?', desc:'Esse nome vai aparecer no seu perfil e nas sessões. Pode ser seu nome artístico ou real.', type:'input', field:'name', placeholder:'Seu nome artístico ou real...', validate:v=>v.trim().length>=2 },
+  { num:'Passo 4 de 7', title:'Há quanto tempo você rima?', desc:'Não importa a resposta — todo mundo começa de algum lugar. O importante é que você tá aqui agora, pronto pra evoluir.', type:'options', field:'time', options:[
+    {value:'nunca',icon:'🌱',title:'Nunca rimei',desc:'Essa é minha primeira vez'},
+    {value:'1-3',icon:'📖',title:'1 a 3 anos',desc:'Comecei faz pouco tempo'},
+    {value:'4-7',icon:'🔥',title:'4 a 7 anos',desc:'Já tenho uma base'},
+    {value:'5-10',icon:'⚡',title:'5 a 10 anos',desc:'Já rimo há um tempo'},
+    {value:'10+',icon:'👑',title:'Mais de 10 anos',desc:'Veterano da rima'}
+  ]},
+  { num:'Passo 5 de 7', title:'Qual seu nível atual?', desc:'Seja sincero — isso ajuda a gente a te dar o desafio certo na hora certa. Sem julgamento, só evolução.', type:'options', field:'level', options:[
+    {value:'menor-iniciante',icon:'🌱',title:'Menor que iniciante',desc:'Nunca rimei, é minha primeira vez'},
+    {value:'menor-iniciante-pro',icon:'📖',title:'Menor que iniciante pro',desc:'Já tentei algumas vezes'},
+    {value:'iniciante',icon:'🔥',title:'Iniciante',desc:'Comecei agora, tô aprendendo'},
+    {value:'normal',icon:'⚡',title:'Normal',desc:'Já rimo, mas quero melhorar'},
+    {value:'normal-pro',icon:'💎',title:'Normal pro',desc:'Rimo bem, quero ficar elite'},
+    {value:'profissa',icon:'👑',title:'Profissa',desc:'Vivo de rima, quero refinar'},
+    {value:'profissa-pro',icon:'🏆',title:'Profissa pro',desc:'Nível avançado, quero dominar'}
+  ]},
+  { num:'Passo 6 de 7', title:'Qual estilo você mais curte?', desc:'Vamos gerar beats nesse estilo pra você treinar. Se não souber, pode escolher "Todos" e explorar!', type:'options', field:'style', options:[
+    {value:'boom-bap',icon:'🥁',title:'Boom Bap',desc:'Clássico 90s, batida seca'},
+    {value:'trap',icon:'💜',title:'Trap',desc:'Hi-hats rápidos, 808 pesado'},
+    {value:'drill',icon:'🔥',title:'Drill',desc:'Agressivo, slide 808'},
+    {value:'lofi',icon:'🌊',title:'Lo-Fi',desc:'Relaxado, samples suaves'},
+    {value:'oldschool',icon:'🎵',title:'Old School',desc:'A raiz do hip-hop'},
+    {value:'todos',icon:'🎶',title:'Todos',desc:'Quero variar os estilos'}
+  ]},
+  { num:'Passo 7 de 7', title:'O que você quer melhorar?', desc:'Foca nisso que a gente te ajuda a chegar lá. Se escolher "Tudo", vamos te ensinar flow, rimas, letras e presença! E lembra: todo dia praticando, você vai ver evolução real.', type:'options', field:'goal', options:[
+    {value:'tudo',icon:'🎯',title:'Tudo',desc:'Quero aprender tudo: flow, rimas, letras e presença'},
+    {value:'flow',icon:'🎤',title:'Flow',desc:'Cadência e ritmo na entrega'},
+    {value:'rimas',icon:'✍️',title:'Rimas',desc:'Variedade e criatividade'},
+    {value:'letras',icon:'📝',title:'Letras',desc:'Conteúdo e mensagem'},
+    {value:'stage',icon:'🎭',title:'Presença',desc:'Performance e confiança'}
+  ]}
+];
+
+let obStep = 0;
+let obSelection = {};
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Create particles
+  const particlesContainer = document.getElementById('particles-container');
+  for (let i = 0; i < 30; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDelay = Math.random() * 10 + 's';
+    particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+    particlesContainer.appendChild(particle);
+  }
+
+  // Check if already onboarded
+  if (localStorage.getItem('rimalab-onboarded')) {
+    goTo('praticar.html');
+    return;
+  }
+  // Show terms first
+  document.getElementById('terms-modal').classList.remove('hidden');
+});
+
+function closeTerms() {
+  document.getElementById('terms-modal').classList.add('hidden');
+  goTo('index.html');
+}
+
+function acceptTerms() {
+  document.getElementById('terms-modal').classList.add('hidden');
+  showToast('success','✅','Termos aceitos!','Agora vamos configurar seu perfil.');
+  setTimeout(() => {
+    document.querySelector('.onboarding-container').style.display = 'flex';
+    renderOBStep();
+  }, 800);
+}
+
+function renderOBStep() {
+  const step = OB_STEPS[obStep];
+  const prog = document.getElementById('ob-progress');
+  prog.innerHTML = OB_STEPS.map((_, i) => `<div class="dot ${i <= obStep ? 'active' : ''}"></div>`).join('');
+
+  const c = document.getElementById('ob-content');
+  let html = `<div class="ob-step-num">${step.num}</div><h2>${step.title}</h2><p class="ob-desc">${step.desc}</p>`;
+
+  if (step.type === 'welcome') {
+    html += `
+      <div class="welcome-message">
+        <div class="welcome-emoji">🎤</div>
+        <p class="welcome-text">
+          Você tá prestes a entrar num mundo onde cada palavra tem peso, cada rima tem poder. 
+          Aqui você vai aprender a transformar pensamentos em arte, ideias em impacto.
+        </p>
+        <p class="welcome-text">
+          <strong>Não importa se você nunca rimou ou se já rima há anos.</strong> 
+          O que importa é que você tá aqui, pronto pra evoluir. E a gente vai te levar pra onde você quer chegar.
+        </p>
+        <p class="welcome-text highlight">
+          Bora começar? 🚀
+        </p>
+      </div>
+    `;
+  } else if (step.type === 'input') {
+    html += `<input class="ob-input" id="ob-input" type="text" placeholder="${step.placeholder}" value="${obSelection[step.field]||''}" autofocus>`;
+  } else {
+    html += '<div class="ob-options">';
+    step.options.forEach(o => {
+      const sel = obSelection[step.field] === o.value ? 'selected' : '';
+      html += `<div class="ob-option ${sel}" onclick="selectOBOption('${step.field}','${o.value}',this)"><div class="ob-opt-icon">${o.icon}</div><h4>${o.title}</h4><p>${o.desc}</p></div>`;
+    });
+    html += '</div>';
+  }
+
+  html += '<div class="ob-actions">';
+  if (obStep > 0) html += `<button class="btn btn-ghost btn-sm" onclick="obPrev()">← Voltar</button>`;
+  else html += '<div></div>';
+  const isLast = obStep === OB_STEPS.length - 1;
+  const nextText = step.type === 'welcome' ? 'Bora! →' : isLast ? 'Conceder Permissões →' : 'Próximo →';
+  html += `<button class="btn btn-primary btn-sm" id="ob-next" onclick="obNext()">${nextText}</button>`;
+  html += '</div>';
+
+  c.innerHTML = html;
+
+  if (step.type === 'input') {
+    const inp = document.getElementById('ob-input');
+    inp.focus();
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') obNext(); });
+  }
+}
+
+function selectOBOption(field, value, el) {
+  obSelection[field] = value;
+  el.parentElement.querySelectorAll('.ob-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function obPrev() { if (obStep > 0) { obStep--; renderOBStep(); } }
+
+async function obNext() {
+  const step = OB_STEPS[obStep];
+  
+  // Pula validação para tela de boas-vindas
+  if (step.type === 'welcome') {
+    obStep++;
+    if (obStep < OB_STEPS.length) {
+      renderOBStep();
+    }
+    return;
+  }
+  
+  if (step.type === 'input') {
+    const val = document.getElementById('ob-input').value;
+    if (!step.validate(val)) { showToast('warn','⚠️','Ops','Preencha o campo antes de continuar.'); return; }
+    obSelection[step.field] = val.trim();
+  } else {
+    if (!obSelection[step.field]) { showToast('warn','⚠️','Ops','Selecione uma opção antes de continuar.'); return; }
+  }
+
+  obStep++;
+  if (obStep < OB_STEPS.length) {
+    renderOBStep();
+  } else {
+    Object.assign(APP.user, obSelection);
+    saveState();
+    showToast('info','🔐','Permissões','O navegador vai pedir acesso à câmera e microfone.');
+    await requestPerms();
+  }
+}
+
+async function requestPerms() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video:true, audio:true });
+    APP.stream = stream; APP.perms.camera = true; APP.perms.mic = true;
+  } catch(e) {
+    try { const vs = await navigator.mediaDevices.getUserMedia({video:true}); APP.stream=vs; APP.perms.camera=true; } catch(e2) {}
+    try { const as = await navigator.mediaDevices.getUserMedia({audio:true}); if(!APP.stream)APP.stream=as; else as.getTracks().forEach(t=>APP.stream.addTrack(t)); APP.perms.mic=true; } catch(e2) {}
+  }
+
+  if (APP.perms.camera && APP.perms.mic) {
+    showToast('success','🎉','Tudo pronto!','Câmera e microfone conectados.');
+  } else {
+    showToast('warn','⚠️','Permissão parcial','Algumas permissões foram negadas.');
+  }
+
+  localStorage.setItem('rimalab-onboarded', 'true');
+  setTimeout(() => goTo('praticar.html'), 1000);
+}
+
+function showToast(type, icon, title, msg) {
+  const existing = document.getElementById('toast');
+  if (existing) existing.remove();
+  const toast = document.createElement('div');
+  toast.id = 'toast';
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span class="toast-icon">${icon}</span><div class="toast-text"><h4>${title}</h4><p>${msg}</p></div>`;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 4500);
+}
+</script>
+</body>
+</html>

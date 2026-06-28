@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#050508">
+<title>RimaLab — Praticar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="praticar.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main class="main" id="main-content"></main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="shared.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!checkAuth()) return;
+  
+  // Solicitar permissões automaticamente
+  await requestPermissions();
+  
+  // Inicializar reconhecimento de voz
+  initSpeechRec();
+  
+  // Sidebar
+  const user = APP.user;
+  document.getElementById('sidebar').innerHTML = `
+    <div class="sidebar-logo">🎤 Rima<span>Lab</span></div>
+    <div class="sidebar-user">
+      <div class="avatar">${(user.name||'R')[0].toUpperCase()}</div>
+      <span>${user.name||'Rapper'}</span>
+    </div>
+    <div class="sidebar-nav">
+      <a href="praticar.html" class="nav-item active">🎤 Praticar</a>
+      <a href="licoes.html" class="nav-item">📚 Lições</a>
+      <a href="feedback.html" class="nav-item">📊 Feedback</a>
+      <a href="progresso.html" class="nav-item">📈 Progresso</a>
+      <a href="perfil.html" class="nav-item">👤 Perfil</a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="index.html" class="nav-item">🏠 Início</a>
+    </div>
+  `;
+
+  // Main content
+  const prompt = PROMPTS[APP.currentPrompt % PROMPTS.length];
+  const beat = BEATS[APP.currentBeat] || BEATS['boom-bap'];
+  const beatBtns = Object.entries(BEATS).map(([k,v])=>`<button data-style="${k}" onclick="switchBeat('${k}')" ${k===APP.currentBeat?'class="active"':''}>${v.emoji} ${v.name}</button>`).join('');
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <div class="page-label">Sessão de Treino · ${beat.name}</div>
+      <h1>Hora de Rimar</h1>
+      <p style="color:var(--text2);margin-top:.5rem">O beat já tá tocando. Olhe pra câmera, sinta o ritmo e mande sua rima!</p>
+    </div>
+    
+    <div class="practice-layout">
+      <div class="camera-section">
+        <div class="camera-box large">
+          <video id="cam-video" autoplay playsinline muted></video>
+          <div class="camera-placeholder" id="cam-placeholder">
+            <span>📷</span>
+            <p>Câmera ${APP.perms.camera?'pronta':'não disponível'}</p>
+            <p style="font-size:.75rem;margin-top:.5rem">Clique pra ativar</p>
+          </div>
+          <div class="rec-badge hidden" id="rec-badge"><div class="dot"></div>GRAVANDO</div>
+          <div class="cam-overlay-info">
+            <div class="cam-beat-info">
+              <span class="cam-beat-name">${beat.emoji} ${beat.name}</span>
+              <span class="cam-beat-bpm">${beat.bpm} BPM</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="beat-controls-bar">
+          <div class="beat-info-mini">
+            <span class="beat-genre">${beat.emoji} ${beat.name}</span>
+            <span class="beat-bpm">${beat.bpm} BPM</span>
+          </div>
+          <div class="beat-actions">
+            <button class="beat-btn" id="beat-play-btn" onclick="toggleBeat()">${APP.beatPlaying?'⏸':'▶'}</button>
+          </div>
+        </div>
+        
+        <div class="beat-select">${beatBtns}</div>
+      </div>
+      
+      <div class="practice-panel">
+        <div class="challenge-card">
+          <span class="label">Desafio</span>
+          <h3>${prompt.title}</h3>
+          <p>${prompt.instruction}</p>
+          <div class="challenge-word">${prompt.word}</div>
+          <p style="font-size:.78rem;color:var(--text3);margin-top:.5rem">Rime com essa palavra. Seja criativo!</p>
+        </div>
+        
+        <div class="transcript-box">
+          <span class="label">O que você está rimando</span>
+          <div class="transcript-text" id="transcript-text">
+            <span style="color:var(--text3);font-style:italic">Aperte gravar e comece a rimar no beat...</span>
+          </div>
+        </div>
+        
+        <div class="practice-controls">
+          <button class="btn btn-primary btn-rec" id="btn-rec" onclick="toggleRec()">🎤 Começar a Rimar</button>
+          <a href="camera.html" class="btn btn-ghost btn-sm">📷 Tela Cheia</a>
+          <button class="btn btn-ghost btn-sm" onclick="nextPrompt()">🔄 Novo Desafio</button>
+        </div>
+        
+        <div class="practice-tips">
+          <div class="tip-item">💡 Dica: Tente rimar a cada 2 frases pra dar ritmo</div>
+          <div class="tip-item">🎯 Foco: ${APP.user.goal === 'flow' ? 'Mantenha a cadência no beat' : APP.user.goal === 'rimas' ? 'Varie as terminações' : APP.user.goal === 'letras' ? 'Conte uma história' : 'Mostre presença e confiança'}</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Conectar stream ao vídeo se já tiver permissões
+  if (APP.stream) {
+    const v = document.getElementById('cam-video');
+    if (v) {
+      v.srcObject = APP.stream;
+      const ph = document.getElementById('cam-placeholder');
+      if (ph) ph.classList.add('hidden');
+    }
+  }
+  
+  updateBeatUI();
+  
+  // Auto-start beat after user interaction
+  setTimeout(() => {
+    if (!APP.beatPlaying) {
+      showToast('info','🎧','Beat pronto','Clique no ▶ pra começar o beat!');
+    }
+  }, 1500);
+});
+
+// Função para solicitar permissões de câmera e microfone
+async function requestPermissions() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ 
+      video: { facingMode: 'user' }, 
+      audio: true 
+    });
+    APP.stream = stream;
+    APP.perms.camera = true;
+    APP.perms.mic = true;
+    
+    // Conectar stream ao vídeo
+    const v = document.getElementById('cam-video');
+    if (v) {
+      v.srcObject = stream;
+      const ph = document.getElementById('cam-placeholder');
+      if (ph) ph.classList.add('hidden');
+    }
+    
+    showToast('success','🎉','Permissões concedidas!','Câmera e microfone prontos.');
+  } catch(e) {
+    console.error('Erro ao obter permissões:', e);
+    
+    // Tentar separadamente
+    try {
+      const audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      APP.perms.mic = true;
+      if (!APP.stream) APP.stream = audioStream;
+      else audioStream.getTracks().forEach(t => APP.stream.addTrack(t));
+    } catch(e2) {
+      console.error('Erro ao obter microfone:', e2);
+    }
+    
+    try {
+      const videoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+      APP.perms.camera = true;
+      if (!APP.stream) APP.stream = videoStream;
+      else videoStream.getTracks().forEach(t => APP.stream.addTrack(t));
+      
+      const v = document.getElementById('cam-video');
+      if (v) {
+        v.srcObject = APP.stream;
+        const ph = document.getElementById('cam-placeholder');
+        if (ph) ph.classList.add('hidden');
+      }
+    } catch(e2) {
+      console.error('Erro ao obter câmera:', e2);
+    }
+    
+    if (APP.perms.camera && APP.perms.mic) {
+      showToast('success','🎉','Permissões concedidas!','Câmera e microfone prontos.');
+    } else if (APP.perms.mic) {
+      showToast('warn','⚠️','Permissão parcial','Apenas microfone concedido. Câmera não disponível.');
+    } else if (APP.perms.camera) {
+      showToast('warn','⚠️','Permissão parcial','Apenas câmera concedida. Microfone não disponível.');
+    } else {
+      showToast('error','❌','Permissões negadas','Não foi possível acessar câmera e microfone. Verifique as configurações do navegador.');
+    }
+  }
+}
+
+function toggleRec() { if (APP.recording) stopRec(); else startRec(); }
+function nextPrompt() { APP.currentPrompt++; saveState(); location.reload(); }
+</script>
+</body>
+</html>

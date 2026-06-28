@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RimaLab - Navegação</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+.container {
+  max-width: 800px;
+  width: 100%;
+}
+h1 {
+  text-align: center;
+  font-size: 3em;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.subtitle {
+  text-align: center;
+  color: #a0a0a0;
+  margin-bottom: 50px;
+  font-size: 1.2em;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 30px;
+  text-decoration: none;
+  color: #fff;
+  transition: all 0.3s ease;
+  display: block;
+}
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+  border-color: #f97316;
+  box-shadow: 0 20px 40px rgba(249, 115, 22, 0.3);
+  background: rgba(249, 115, 22, 0.1);
+}
+.card-icon {
+  font-size: 3em;
+  margin-bottom: 15px;
+  display: block;
+}
+.card h3 {
+  color: #f97316;
+  margin-bottom: 10px;
+  font-size: 1.3em;
+}
+.card p {
+  color: #a0a0a0;
+  line-height: 1.6;
+  font-size: 0.95em;
+}
+.info {
+  background: rgba(249, 115, 22, 0.1);
+  border: 1px solid rgba(249, 115, 22, 0.3);
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+}
+.info h2 {
+  color: #f97316;
+  margin-bottom: 15px;
+}
+.info p {
+  color: #c0c0c0;
+  line-height: 1.8;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎤 RimaLab</h1>
+  <p class="subtitle">Navegue pelas páginas do site</p>
+  
+  <div class="grid">
+    <a href="index.html" class="card">
+      <span class="card-icon">🏠</span>
+      <h3>Landing Page</h3>
+      <p>Página inicial com todos os efeitos interativos, partículas e animações</p>
+    </a>
+    
+    <a href="onboarding.html" class="card">
+      <span class="card-icon">🚀</span>
+      <h3>Onboarding</h3>
+      <p>Termos de uso interativos + 6 passos de configuração inicial</p>
+    </a>
+    
+    <a href="praticar.html" class="card">
+      <span class="card-icon">🎤</span>
+      <h3>Praticar</h3>
+      <p>Interface de prática com beat, câmera e gravação de voz</p>
+    </a>
+    
+    <a href="camera.html" class="card">
+      <span class="card-icon">📷</span>
+      <h3>Câmera Full</h3>
+      <p>Experiência cinematográfica em tela cheia com câmera e beat</p>
+    </a>
+    
+    <a href="licoes.html" class="card">
+      <span class="card-icon">📚</span>
+      <h3>Licões</h3>
+      <p>6 lições progressivas do básico ao avançado</p>
+    </a>
+    
+    <a href="feedback.html" class="card">
+      <span class="card-icon">📊</span>
+      <h3>Feedback</h3>
+      <p>Análise construtiva das suas rimas com nota e dicas</p>
+    </a>
+    
+    <a href="progresso.html" class="card">
+      <span class="card-icon">📈</span>
+      <h3>Progresso</h3>
+      <p>Estatísticas e histórico das suas sessões</p>
+    </a>
+    
+    <a href="atualizacoes.html" class="card">
+      <span class="card-icon">✨</span>
+      <h3>Atualizações</h3>
+      <p>Resumo de todas as melhorias implementadas</p>
+    </a>
+  </div>
+  
+  <div class="info">
+    <h2>👥 Créditos</h2>
+    <p><strong>Desenvolvido por:</strong> Kowalski e Luquita</p>
+    <p style="margin-top: 10px; font-size: 0.9em;">© 2025 RimaLab - Todos os direitos reservados</p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f97316">
+<title>RimaLab — Desafio Bíblico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="desafios.css">
+</head>
+<body>
+
+<div class="challenge-container">
+  <div class="challenge-header">
+    <a href="estilos.html" class="back-btn">← Voltar</a>
+    <div class="challenge-title">
+      <span class="challenge-emoji">✝️</span>
+      <h1>Desafio Bíblico</h1>
+      <p class="challenge-subtitle">Rime sobre fé, espiritualidade e a palavra de Deus</p>
+    </div>
+  </div>
+
+  <!-- Palavras-chave do Tema -->
+  <div class="section">
+    <h2 class="section-title">🔑 Palavras-chave do Tema</h2>
+    <p class="section-desc">Use essas palavras nas suas rimas. Clique em cada uma para ver as rimas possíveis.</p>
+    <div class="keywords-grid">
+      <div class="keyword-card" onclick="showRhymes('AMOR')">
+        <div class="keyword-main">AMOR</div>
+        <div class="keyword-rhymes">DOR, SENHOR, VALOR</div>
+      </div>
+      <div class="keyword-card" onclick="showRhymes('FÉ')">
+        <div class="keyword-main">FÉ</div>
+        <div class="keyword-rhymes">PÉ, CHÁ, CAFÉ</div>
+      </div>
+      <div class="keyword-card" onclick="showRhymes('DEUS')">
+        <div class="keyword-main">DEUS</div>
+        <div class="keyword-rhymes">CÉUS, MEUS, SEUS</div>
+      </div>
+      <div class="keyword-card" onclick="showRhymes('LUZ')">
+        <div class="keyword-main">LUZ</div>
+        <div class="keyword-rhymes">CRUZ, JESUS, CONDUZ</div>
+      </div>
+      <div class="keyword-card" onclick="showRhymes('ORAÇÃO')">
+        <div class="keyword-main">ORAÇÃO</div>
+        <div class="keyword-rhymes">MÃO, CHÃO, CORAÇÃO</div>
+      </div>
+      <div class="keyword-card" onclick="showRhymes('SALVAÇÃO')">
+        <div class="keyword-main">SALVAÇÃO</div>
+        <div class="keyword-rhymes">PERDÃO, IRMÃO, NAÇÃO</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exemplo de Rima -->
+  <div class="section">
+    <h2 class="section-title">📝 Exemplo de Rima Bíblica</h2>
+    <div class="example-box">
+      <p class="example-text">
+        "Eu encontrei a <span class="rhyme-highlight">LUZ</span><br>
+        No caminho da <span class="rhyme-highlight">CRUZ</span><br>
+        E a palavra de <span class="rhyme-highlight">JESUS</span><br>
+        Que me <span class="rhyme-highlight">CONDUZ</span>"
+      </p>
+    </div>
+    <p class="example-explanation">Note como todas as palavras rimam com o som "UZ". Isso cria um flow coeso e poderoso.</p>
+  </div>
+
+  <!-- Versículos para Inspiração -->
+  <div class="section">
+    <h2 class="section-title">📖 Versículos para Inspiração</h2>
+    <div class="verses-list">
+      <div class="verse-card">
+        <div class="verse-ref">João 8:12</div>
+        <p class="verse-text">"Eu sou a luz do mundo. Quem me segue, nunca andará em trevas, mas terá a luz da vida."</p>
+      </div>
+      <div class="verse-card">
+        <div class="verse-ref">Salmos 23:1</div>
+        <p class="verse-text">"O Senhor é o meu pastor; nada me faltará."</p>
+      </div>
+      <div class="verse-card">
+        <div class="verse-ref">Filipenses 4:13</div>
+        <p class="verse-text">"Posso todas as coisas em Cristo que me fortalece."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exercício Prático -->
+  <div class="section">
+    <h2 class="section-title">🎯 Exercício Prático</h2>
+    <p class="section-desc">Complete as rimas usando o tema bíblico:</p>
+    
+    <div class="practice-exercise">
+      <div class="exercise-item">
+        <span>Eu ando na _____</span>
+        <input type="text" placeholder="rima com LUZ" class="rhyme-input">
+      </div>
+      <div class="exercise-item">
+        <span>Minha _____ é forte</span>
+        <input type="text" placeholder="rima com FÉ" class="rhyme-input">
+      </div>
+      <div class="exercise-item">
+        <span>Ele é o meu _____</span>
+        <input type="text" placeholder="rima com SENHOR" class="rhyme-input">
+      </div>
+      <button class="btn-check" onclick="checkAnswers()">Verificar Respostas</button>
+    </div>
+  </div>
+
+  <!-- Vídeo de Inspiração -->
+  <div class="section">
+    <h2 class="section-title">📺 Vídeo de Inspiração</h2>
+    <a href="https://www.youtube.com/results?search_query=rap+gospel+rimas+bíblicas" target="_blank" class="video-card">
+      <div class="video-icon">▶️</div>
+      <div class="video-info">
+        <h3>Rap Gospel - Rimas Bíblicas</h3>
+        <p>Veja como outros artistas rimam sobre fé</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Botão de Prática -->
+  <div class="practice-cta">
+    <a href="praticar.html?theme=biblico" class="btn-practice">🎤 Praticar Tema Bíblico</a>
+  </div>
+</div>
+
+<!-- Modal de Rimas -->
+<div id="rhymes-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="modal-word">AMOR</h2>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <h3>Rimas possíveis:</h3>
+      <div id="modal-rhymes" class="rhymes-list"></div>
+    </div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script>
+const THEME_RHYMES = {
+  'AMOR': ['DOR', 'SENHOR', 'VALOR', 'FERVOR', 'TERROR', 'HONOR'],
+  'FÉ': ['PÉ', 'CHÁ', 'CAFÉ', 'RÉ', 'MÉ', 'VÊ'],
+  'DEUS': ['CÉUS', 'MEUS', 'SEUS', 'TROFÉUS', 'ANEIS', 'PAPÉIS'],
+  'LUZ': ['CRUZ', 'JESUS', 'CONDUZ', 'PRODUZ', 'TRADUZ', 'SEDUZ'],
+  'ORAÇÃO': ['MÃO', 'CHÃO', 'CORAÇÃO', 'PERDÃO', 'IRMÃO', 'NAÇÃO'],
+  'SALVAÇÃO': ['PERDÃO', 'IRMÃO', 'NAÇÃO', 'ORAÇÃO', 'MÃO', 'CHÃO']
+};
+
+function showRhymes(word) {
+  const modal = document.getElementById('rhymes-modal');
+  const modalWord = document.getElementById('modal-word');
+  const modalRhymes = document.getElementById('modal-rhymes');
+  
+  modalWord.textContent = word;
+  const rhymes = THEME_RHYMES[word] || [];
+  modalRhymes.innerHTML = rhymes.map(r => `<span class="rhyme-tag">${r}</span>`).join('');
+  
+  modal.classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('rhymes-modal').classList.add('hidden');
+}
+
+function checkAnswers() {
+  const inputs = document.querySelectorAll('.rhyme-input');
+  let correct = 0;
+  
+  inputs.forEach(input => {
+    const value = input.value.trim().toUpperCase();
+    const placeholder = input.placeholder.toUpperCase();
+    
+    const match = placeholder.match(/RIMA COM (\w+)/);
+    if (match) {
+      const targetWord = match[1];
+      const targetSound = getRhymeSound(targetWord.toLowerCase());
+      const inputSound = getRhymeSound(value.toLowerCase());
+      
+      if (targetSound && inputSound && targetSound === inputSound) {
+        input.classList.add('correct');
+        input.classList.remove('incorrect');
+        correct++;
+      } else {
+        input.classList.add('incorrect');
+        input.classList.remove('correct');
+      }
+    }
+  });
+  
+  if (correct === inputs.length) {
+    showToast('success', '🎉', 'Perfeito!', 'Você acertou todas as rimas!');
+  } else {
+    showToast('info', '💪', `${correct}/${inputs.length} corretas`, 'Continue praticando!');
+  }
+}
+</script>
+
+</body>
+</html>

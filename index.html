@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#050508">
+<title>RimaLab — Domine a Arte da Rima</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<nav class="navbar" id="navbar"></nav>
+<section class="hero" id="hero">
+  <div class="particles-container" id="particles"></div>
+  <div class="hero-badge"><div class="dot"></div> Treino de Rima com IA em Tempo Real</div>
+  <h1>Domine a Arte<br>de <span class="gradient">RIMAR</span></h1>
+  <p class="hero-sub">O único app que ouve sua rima, analisa cada palavra e te dá feedback sincero. Escolha seu estilo, ligue o beat e mostre o que tem.</p>
+  <div class="hero-actions">
+    <button class="btn btn-primary" onclick="goTo('onboarding.html')">Começar Agora — É Grátis →</button>
+    <a href="#how" class="btn btn-ghost">Ver Como Funciona</a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-mockup">
+      <div class="mockup-bar"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+      <div class="mockup-body">
+        <div class="mockup-left">
+          <div class="mockup-eq" id="hero-eq"></div>
+          <div class="mockup-label">Boom Bap · 90 BPM</div>
+          <div class="mockup-title">🔥 Flow Session #3</div>
+          <div class="mockup-wave"></div>
+        </div>
+        <div class="mockup-right">
+          <div class="mockup-line"></div><div class="mockup-line"></div><div class="mockup-line"></div><div class="mockup-line"></div><div class="mockup-line"></div>
+          <div class="mockup-score"><div class="mockup-score-num">87</div><div class="mockup-score-text">Nota da última rima<br><strong style="color:var(--green)">↑ 12 pts vs anterior</strong></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="marquee-section"><div class="marquee-track" id="marquee-track"></div></div>
+<section class="section section-center fade-in-section" id="how"></section>
+<section class="section section-center fade-in-section" id="styles"></section>
+<section class="section section-center fade-in-section" id="challenges"></section>
+<section class="section section-center fade-in-section" id="learn"></section>
+<section class="section fade-in-section" id="features"></section>
+<section class="section section-center fade-in-section" id="testimonials"></section>
+<section class="section section-center fade-in-section" id="stats"></section>
+<section class="section section-center fade-in-section" id="faq"></section>
+<section class="section section-center fade-in-section" id="developers"></section>
+<section class="final-cta fade-in-section" id="final-cta"></section>
+<footer class="footer" id="footer"></footer>
+
+<script src="shared.js"></script>
+<script>
+// === INIT ALL SECTIONS ===
+document.addEventListener('DOMContentLoaded', () => {
+  // Navbar
+  $('#navbar').innerHTML = `
+    <div class="nav-logo"><div class="logo-icon">🎤</div>Rima<span>Lab</span></div>
+    <div class="nav-links">
+      <a href="#how">Como Funciona</a>
+      <a href="#styles">Estilos</a>
+      <a href="#features">Recursos</a>
+      <a href="#developers">Devs</a>
+      <a href="#faq">FAQ</a>
+      <a href="#" class="nav-cta" onclick="goTo('onboarding.html')">Começar Grátis</a>
+    </div>
+  `;
+  window.addEventListener('scroll', () => $('#navbar').classList.toggle('scrolled', window.scrollY > 50));
+
+  // Hero com texto dinâmico
+  const heroWords = ['RIMAR', 'CRIAR', 'EVOLUIR', 'BRILHAR'];
+  let wordIndex = 0;
+  setInterval(() => {
+    wordIndex = (wordIndex + 1) % heroWords.length;
+    const gradient = document.querySelector('.hero h1 .gradient');
+    if (gradient) {
+      gradient.style.opacity = '0';
+      setTimeout(() => {
+        gradient.textContent = heroWords[wordIndex];
+        gradient.style.opacity = '1';
+      }, 300);
+    }
+  }, 2500);
+
+  // Cards com efeito 3D no mouse
+  document.querySelectorAll('.feature-card, .step-card, .style-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = (y - centerY) / 10;
+      const rotateY = (centerX - x) / 10;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+    });
+  });
+
+  // Partículas flutuantes no hero
+  const hero = document.getElementById('hero');
+  for (let i = 0; i < 20; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDelay = Math.random() * 5 + 's';
+    particle.style.animationDuration = (5 + Math.random() * 10) + 's';
+    hero.appendChild(particle);
+  }
+  const eq = $('#hero-eq');
+  if (eq) for (let i = 0; i < 20; i++) { const bar = document.createElement('div'); bar.className = 'bar'; bar.style.setProperty('--h', (8+Math.random()*40)+'px'); bar.style.animationDelay = (Math.random()*0.8)+'s'; eq.appendChild(bar); }
+
+  // Marquee
+  const items = ['BOOM BAP','TRAP','DRILL','LO-FI','OLD SCHOOL','FLOW','RIMA','BEAT','VERSE','BARRA','MIC','STAGE'];
+  let mhtml = ''; for (let r=0;r<2;r++) items.forEach(t=>{mhtml+=`<div class="marquee-item"><span class="sep">◆</span> ${t}</div>`;}); $('#marquee-track').innerHTML = mhtml;
+
+  // How
+  $('#how').innerHTML = `<div class="section-label">Como Funciona</div><h2 class="section-title">3 Passos Pra Melhorar<br>Suas Rimas</h2><p class="section-desc">Sem teoria chata. Você aprende fazendo.</p><div class="steps-grid"><div class="step-card"><div class="step-num">01</div><div class="step-icon">🎧</div><h3>Escolha Seu Estilo</h3><p>Boom Bap, Trap, Drill, Lo-Fi ou Old School.</p></div><div class="step-card"><div class="step-num">02</div><div class="step-icon">🎤</div><h3>Rime no Beat</h3><p>Ligue a câmera, aperte gravar e mande sua rima.</p></div><div class="step-card"><div class="step-num">03</div><div class="step-icon">📊</div><h3>Receba Feedback</h3><p>Nota de 0 a 100 com breakdown completo.</p></div></div>`;
+
+  // Styles
+  const styles = [{emoji:'🥁',name:'Boom Bap',desc:'Clássico 90s, batida seca',bpm:'85-95 BPM',color:'#f97316',link:'boom-bap.html'},{emoji:'💜',name:'Trap',desc:'Hi-hats rápidos, 808 pesado',bpm:'130-150 BPM',color:'#a855f7',link:'trap.html'},{emoji:'🔥',name:'Drill',desc:'Agressivo, slide 808',bpm:'140-150 BPM',color:'#ef4444',link:'drill.html'},{emoji:'🌊',name:'Lo-Fi',desc:'Relaxado, samples suaves',bpm:'70-85 BPM',color:'#3b82f6',link:'lofi.html'},{emoji:'🎵',name:'Old School',desc:'A raiz do hip-hop',bpm:'80-100 BPM',color:'#22c55e',link:'oldschool.html'}];
+  // Styles
+  const styles = [{emoji:'🥁',name:'Boom Bap',desc:'Clássico 90s, batida seca',bpm:'85-95 BPM',color:'#f97316',link:'boom-bap.html'},{emoji:'💜',name:'Trap',desc:'Hi-hats rápidos, 808 pesado',bpm:'130-150 BPM',color:'#a855f7',link:'trap.html'},{emoji:'🔥',name:'Drill',desc:'Agressivo, slide 808',bpm:'140-150 BPM',color:'#ef4444',link:'drill.html'},{emoji:'🌊',name:'Lo-Fi',desc:'Relaxado, samples suaves',bpm:'70-85 BPM',color:'#3b82f6',link:'lofi.html'},{emoji:'🎵',name:'Old School',desc:'A raiz do hip-hop',bpm:'80-100 BPM',color:'#22c55e',link:'oldschool.html'}];
+  $('#styles').innerHTML = `<div class="section-label">Estilos</div><h2 class="section-title">Qual é o Seu Flow?</h2><p class="section-desc">Cada estilo tem sua própria página com artistas, vídeos e exercícios!</p><div class="styles-grid">${styles.map(s=>`<a href="${s.link}" class="style-card" style="--card-color:${s.color}"><div class="style-bpm">${s.bpm}</div><div class="style-emoji">${s.emoji}</div><h3>${s.name}</h3><p>${s.desc}</p></a>`).join('')}</div><div style="margin-top:2rem"><a href="estilos.html" class="btn btn-ghost">Ver Todos os Estilos →</a></div>`;
+
+  // Challenges
+  const challenges = [{emoji:'✝️',name:'Bíblico',desc:'Fé e espiritualidade',link:'desafio-biblico.html'},{emoji:'💪',name:'Motivacional',desc:'Superação e força',link:'desafio-motivacional.html'},{emoji:'🏙️',name:'Vida na Rua',desc:'Realidade das ruas',link:'desafio-rua.html'},{emoji:'❤️',name:'Amor',desc:'Rimas românticas',link:'desafio-amor.html'}];
+  $('#challenges').innerHTML = `<div class="section-label">Desafios Temáticos</div><h2 class="section-title">Escolha um Tema</h2><p class="section-desc">Pratique rimas com temas específicos. Cada tema tem palavras-chave, exemplos e exercícios!</p><div class="styles-grid">${challenges.map(c=>`<a href="${c.link}" class="style-card" style="--card-color:var(--accent)"><div class="style-emoji">${c.emoji}</div><h3>${c.name}</h3><p>${c.desc}</p></a>`).join('')}</div>`;
+
+  // Learn
+  $('#learn').innerHTML = `<div class="section-label">Aprenda</div><h2 class="section-title">Ensino Completo</h2><p class="section-desc">Não é só praticar - é aprender de verdade! Temos tutoriais completos de flow e rimas.</p><div class="steps-grid"><a href="flow.html" class="step-card"><div class="step-icon">🎵</div><h3>Aprenda Flow</h3><p>Domine ritmo, cadência e entrega com exercícios práticos.</p></a><a href="rimas.html" class="step-card"><div class="step-icon">✍️</div><h3>Aprenda a Rimar</h3><p>Tipos de rima, técnicas e exercícios pra desenvolver seu dicionário mental.</p></a><a href="estilos.html" class="step-card"><div class="step-icon">🎧</div><h3>Explore Estilos</h3><p>Conheça cada estilo com artistas, vídeos e exercícios específicos.</p></a></div>`;
+
+  // Features
+  const features = [{icon:'🎤',bg:'var(--accent-glow)',title:'Reconhecimento de Voz',desc:'Ouve suas rimas em tempo real.'},{icon:'📷',bg:'rgba(168,85,247,.12)',title:'Câmera Integrada',desc:'Se veja enquanto rima.'},{icon:'🎧',bg:'rgba(59,130,246,.12)',title:'Beats na Hora',desc:'5 estilos com BPM ajustável.'},{icon:'📊',bg:'rgba(34,197,94,.12)',title:'Análise Sincera',desc:'Nota 0-100 com breakdown.'},{icon:'📚',bg:'rgba(234,179,8,.12)',title:'Lições Progressivas',desc:'Do básico ao avançado.'},{icon:'🔥',bg:'rgba(239,68,68,.12)',title:'Desafios Diários',desc:'Palavras e temas diferentes.'}];
+  $('#features').innerHTML = `<div style="text-align:center"><div class="section-label">Recursos</div><h2 class="section-title">Tudo Que Você Precisa</h2></div><div class="features-grid">${features.map(f=>`<div class="feature-card"><div class="feature-icon" style="background:${f.bg}">${f.icon}</div><h3>${f.title}</h3><p>${f.desc}</p></div>`).join('')}</div>`;
+
+  // Testimonials
+  const tests = [{stars:'★★★★★',quote:'Mano, eu achava que rimava bem até o app me dar nota 34. Doeu, mas melhorei muito.',name:'DK Santos',role:'Rapper · SP',initial:'D'},{stars:'★★★★★',quote:'O feedback sincero é o diferencial. Aqui não tem elogio vazio.',name:'MC Lírica',role:'Artista · RJ',initial:'M'},{stars:'★★★★★',quote:'Os beats de boom bap são muito bons. Minha rima interna melhorou demais.',name:'Poeta Z',role:'Slam Poet · BH',initial:'P'}];
+  $('#testimonials').innerHTML = `<div class="section-label">Quem Usa Aprova</div><h2 class="section-title">O Que Dizem os Rappers</h2><div class="testimonials-grid">${tests.map(t=>`<div class="testimonial-card"><div class="testimonial-stars">${t.stars}</div><blockquote>"${t.quote}"</blockquote><div class="testimonial-author"><div class="testimonial-avatar">${t.initial}</div><div class="testimonial-info"><h4>${t.name}</h4><p>${t.role}</p></div></div></div>`).join('')}</div>`;
+
+  // Stats
+  const stats = [{min:5000,max:50000,label:'Rimas Analisadas'},{min:1000,max:25000,label:'Usuários Ativos'},{min:500,max:8000,label:'Sessões Hoje'},{min:85,max:99,label:'% Satisfação'}];
+  $('#stats').innerHTML = `<div class="section-label">Números</div><h2 class="section-title">A Comunidade Tá Crescendo</h2><div class="stats-row">${stats.map(s=>`<div class="stat-item"><div class="stat-num" data-min="${s.min}" data-max="${s.max}">0</div><div class="stat-label">${s.label}</div></div>`).join('')}</div>`;
+  const observer = new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const el=e.target;const target=Math.floor(Math.random()*(parseInt(el.dataset.max)-parseInt(el.dataset.min)+1))+parseInt(el.dataset.min);let c=0;const step=Math.ceil(target/60);const timer=setInterval(()=>{c+=step;if(c>=target){c=target;clearInterval(timer);}el.textContent=c.toLocaleString('pt-BR');},25);observer.unobserve(el);}});},{threshold:0.5});
+  $('#stats').querySelectorAll('[data-min]').forEach(el=>observer.observe(el));
+
+  // FAQ
+  const faqs = [{q:'Preciso pagar?',a:'Não. O RimaLab é 100% gratuito.'},{q:'Meu áudio é enviado pra algum servidor?',a:'Não. Todo processamento acontece no seu navegador.'},{q:'Funciona no celular?',a:'Sim! Recomendamos Chrome para melhor reconhecimento de voz.'},{q:'Como funciona o reconhecimento?',a:'Usamos a Web Speech API nativa do navegador.'}];
+  $('#faq').innerHTML = `<div class="section-label">Dúvidas</div><h2 class="section-title">Perguntas Frequentes</h2><div class="faq-list">${faqs.map(f=>`<div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">${f.q}<span class="arrow">▾</span></div><div class="faq-a"><p>${f.a}</p></div></div>`).join('')}</div>`;
+
+  // Developers
+  const devs = [{name:'Kowalski',role:'Lead Developer',emoji:'🎤',bio:'Criador e visionário do RimaLab. Transforma café em código e rimas em arte.'},{name:'Luquita',role:'Co-Developer',emoji:'🎵',bio:'Especialista em experiência do usuário e design de interfaces musicais.'}];
+  $('#developers').innerHTML = `<div class="section-label">Quem Criou</div><h2 class="section-title">Os Desenvolvedores</h2><p class="section-desc">Duas mentes criativas unidas pela paixão por rimas e tecnologia.</p><div class="developers-grid">${devs.map(d=>`<div class="developer-card"><div class="developer-avatar">${d.emoji}</div><h3>${d.name}</h3><div class="role">${d.role}</div><p>${d.bio}</p><div class="developer-social"><a href="#" title="GitHub">⚡</a><a href="#" title="LinkedIn">💼</a><a href="#" title="Instagram">📷</a></div></div>`).join('')}</div>`;
+
+  // Final CTA
+  $('#final-cta').innerHTML = `<div class="final-cta-box"><h2>Pronto Pra Levar Suas<br>Rimas a Sério?</h2><p>Chega de rimar no chuveiro. Hora de treinar com feedback real.</p><button class="btn btn-primary" onclick="goTo('onboarding.html')">Começar Agora — É Grátis →</button></div>`;
+
+  // Footer
+  $('#footer').innerHTML = `<div class="footer-links"><a href="#">Termos de Uso</a><a href="#">Privacidade</a><a href="#">Contato</a></div><p>© 2025 RimaLab. Feito com 🎤 por Kowalski e Luquita.</p>`;
+
+  // Scroll animations
+  const scrollObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  
+  document.querySelectorAll('.fade-in-section').forEach(el => scrollObserver.observe(el));
+
+  // Particles
+  const particlesContainer = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDelay = Math.random() * 10 + 's';
+    particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+    particlesContainer.appendChild(particle);
+  }
+
+  // Cards com efeito 3D no mouse
+  document.querySelectorAll('.feature-card, .step-card, .style-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = (y - centerY) / 20;
+      const rotateY = (centerX - x) / 20;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px) scale(1.03)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0) scale(1)';
+    });
+  });
+});
+</script>
+</body>
+</html>

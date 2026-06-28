@@ -1,0 +1,78 @@
+/* === ESTILOS CSS - Mobile First === */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050508;--bg2:#0c0c14;--bg3:#14141f;
+  --surface:#1a1a2e;--surface2:#22223a;
+  --accent:#f97316;--accent2:#fb923c;
+  --accent-glow:rgba(249,115,22,0.12);
+  --green:#22c55e;--red:#ef4444;--yellow:#eab308;--blue:#3b82f6;--purple:#a855f7;
+  --text:#f0f0f5;--text2:#a0a0b8;--text3:#606078;
+  --border:#2a2a40;--r:14px;--r-lg:22px;
+  --font-d:'Bricolage Grotesque',sans-serif;
+  --font-b:'DM Sans',sans-serif;
+  --font-m:'JetBrains Mono',monospace;
+}
+html,body{height:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+.styles-container{max-width:1000px;margin:0 auto;padding:1rem}
+
+/* === HEADER === */
+.styles-header{text-align:center;margin-bottom:2rem;animation:fadeUp .5s ease}
+.back-btn{display:inline-block;color:var(--accent);text-decoration:none;font-size:.9rem;margin-bottom:1rem;padding:8px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);transition:all .3s}
+.back-btn:hover{background:var(--accent-glow);border-color:var(--accent)}
+.styles-header h1{font-family:var(--font-d);font-size:2.5rem;font-weight:800;margin-bottom:.5rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.styles-subtitle{color:var(--text2);font-size:1rem}
+
+/* === STYLES GRID === */
+.styles-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;margin-bottom:2rem}
+.style-card{display:block;background:var(--surface);border:2px solid var(--border);border-radius:var(--r-lg);padding:1.5rem;text-decoration:none;color:var(--text);transition:all .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);position:relative;overflow:hidden}
+.style-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--card-color,.1),transparent);opacity:0;transition:opacity .3s}
+.style-card:hover::before{opacity:1}
+.style-card:hover{border-color:var(--card-color,var(--accent));transform:translateY(-8px) scale(1.02);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.style-emoji{font-size:3rem;margin-bottom:1rem;transition:all .3s}
+.style-card:hover .style-emoji{transform:scale(1.3) rotate(15deg)}
+.style-card h2{font-family:var(--font-d);font-size:1.5rem;margin-bottom:.5rem}
+.style-desc{color:var(--text2);font-size:.9rem;margin-bottom:1rem;line-height:1.5}
+.style-info{display:flex;gap:.8rem;margin-bottom:.8rem;flex-wrap:wrap}
+.info-item{background:var(--bg3);padding:.4rem .8rem;border-radius:100px;font-size:.75rem;font-family:var(--font-m);color:var(--text2)}
+.style-artists{font-size:.8rem;color:var(--text3);font-style:italic}
+
+/* Style-specific colors */
+.style-card.boom-bap{--card-color:#f97316}
+.style-card.trap{--card-color:#a855f7}
+.style-card.drill{--card-color:#ef4444}
+.style-card.lofi{--card-color:#3b82f6}
+.style-card.oldschool{--card-color:#22c55e}
+
+/* === SECTIONS === */
+.section{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.5rem;margin-bottom:1.5rem;animation:fadeUp .5s ease .2s both}
+.section-title{font-family:var(--font-d);font-size:1.3rem;font-weight:700;margin-bottom:1rem}
+.section-desc{color:var(--text2);font-size:.9rem;margin-bottom:1.5rem;line-height:1.6}
+
+/* === CHALLENGES === */
+.challenges-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.challenge-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1rem;text-align:center;text-decoration:none;color:var(--text);transition:all .3s}
+.challenge-card:hover{border-color:var(--accent);transform:translateY(-3px);background:var(--accent-glow)}
+.challenge-icon{font-size:2rem;margin-bottom:.5rem}
+.challenge-card h3{font-family:var(--font-d);font-size:.95rem;margin-bottom:.3rem}
+.challenge-card p{font-size:.75rem;color:var(--text2)}
+
+/* === PRACTICE BUTTON === */
+.btn-practice{display:block;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;padding:1rem;border-radius:var(--r);text-decoration:none;font-family:var(--font-d);font-size:1.1rem;font-weight:700;text-align:center;transition:all .3s;box-shadow:0 5px 20px rgba(249,115,22,.3)}
+.btn-practice:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(249,115,22,.5)}
+
+/* === TABLET === */
+@media(min-width:768px){
+  .styles-container{padding:2rem}
+  .styles-grid{grid-template-columns:repeat(2,1fr)}
+  .challenges-grid{grid-template-columns:repeat(4,1fr)}
+}
+
+/* === DESKTOP === */
+@media(min-width:1024px){
+  .styles-grid{grid-template-columns:repeat(3,1fr)}
+}

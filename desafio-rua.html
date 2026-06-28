@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f97316">
+<title>RimaLab — Desafio Vida na Rua</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="desafios.css">
+</head>
+<body>
+
+<div class="challenge-container">
+  <div class="challenge-header">
+    <a href="estilos.html" class="back-btn">← Voltar</a>
+    <div class="challenge-title">
+      <span class="challenge-emoji">🏙️</span>
+      <h1>Desafio Vida na Rua</h1>
+      <p class="challenge-subtitle">Rime sobre a realidade das ruas, vivências e corre</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">🔑 Palavras-chave do Tema</h2>
+    <p class="section-desc">Use essas palavras nas suas rimas. Clique em cada uma para ver as rimas possíveis.</p>
+    <div class="keywords-grid">
+      <div class="keyword-card" onclick="showRhymes('RUA')">
+        <div class="keyword-main">RUA</div>
+        <div class="keyword-rhymes">LUAR, SUA, CRUA</div>
+      </div>
+      <div class="keyword-card" onclick="showRhymes('CORRE')">
+        <div class="keyword-main">CORRE</div>
+        <div class="keyword-rhymes">MORRE, TORRE, PORRE</div>
+      </div>
+      <div class="keyword-card" onclick="showRhymes('DINHEIRO')">
+        <div class="keyword-main">DINHEIRO</div>
+        <div class="keyword-rhymes">INTEIRO, BREJEIRO, RASTEJEIRO</div>
+      </div>
+      <div class="keyword-card" onclick="showRhymes('VIDA')">
+        <div class="keyword-main">VIDA</div>
+        <div class="keyword-rhymes">FERIDA, DECIDA, QUERIDA</div>
+      </div>
+      <div class="keyword-card" onclick="showRhymes('NOITE')">
+        <div class="keyword-main">NOITE</div>
+        <div class="keyword-rhymes">AFOITE, COITE, AZERVI</div>
+      </div>
+      <div class="keyword-card" onclick="showRhymes('FOME')">
+        <div class="keyword-main">FOME</div>
+        <div class="keyword-rhymes">NOME, HOME, CONSOME</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">📝 Exemplo de Rima - Vida na Rua</h2>
+    <div class="example-box">
+      <p class="example-text">
+        "Na <span class="rhyme-highlight">RUA</span> eu cresci<br>
+        Onde o <span class="rhyme-highlight">CORRE</span> não tem fim<br>
+        Buscando o <span class="rhyme-highlight">DINHEIRO</span><br>
+        Pra mudar minha <span class="rhyme-highlight">VIDA</span>"
+      </p>
+    </div>
+    <p class="example-explanation">Note como cada linha conta uma parte da história, criando uma narrativa coesa sobre a vida na rua.</p>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">💬 Frases de Rua</h2>
+    <div class="verses-list">
+      <div class="verse-card">
+        <div class="verse-ref">Mano Brown</div>
+        <p class="verse-text">"A rua é nóis, nóis é a rua."</p>
+      </div>
+      <div class="verse-card">
+        <div class="verse-ref">Edi Rock</div>
+        <p class="verse-text">"O mundo é dos maluco, e nóis é os mais maluco."</p>
+      </div>
+      <div class="verse-card">
+        <div class="verse-ref">Pavilhão 9</div>
+        <p class="verse-text">"Quem não tem inteligência no cérebro, tem que ter no pé."</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">🎯 Exercício Prático</h2>
+    <p class="section-desc">Complete as rimas usando o tema Vida na Rua:</p>
+    
+    <div class="practice-exercise">
+      <div class="exercise-item">
+        <span>Eu cresci na _____</span>
+        <input type="text" placeholder="rima com RUA" class="rhyme-input">
+      </div>
+      <div class="exercise-item">
+        <span>O dia todo eu _____</span>
+        <input type="text" placeholder="rima com CORRE" class="rhyme-input">
+      </div>
+      <div class="exercise-item">
+        <span>Essa é minha _____</span>
+        <input type="text" placeholder="rima com VIDA" class="rhyme-input">
+      </div>
+      <button class="btn-check" onclick="checkAnswers()">Verificar Respostas</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">📺 Vídeo de Inspiração</h2>
+    <a href="https://www.youtube.com/results?search_query=rap+nacional+vida+na+rua" target="_blank" class="video-card">
+      <div class="video-icon">▶️</div>
+      <div class="video-info">
+        <h3>Rap Nacional - Vida na Rua</h3>
+        <p>Veja como outros artistas rimam sobre a realidade das ruas</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="practice-cta">
+    <a href="praticar.html?theme=rua" class="btn-practice">🎤 Praticar Tema Vida na Rua</a>
+  </div>
+</div>
+
+<div id="rhymes-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="modal-word">RUA</h2>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <h3>Rimas possíveis:</h3>
+      <div id="modal-rhymes" class="rhymes-list"></div>
+    </div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script>
+const THEME_RHYMES = {
+  'RUA': ['LUAR', 'SUA', 'CRUA', 'NUA', 'PUA'],
+  'CORRE': ['MORRE', 'TORRE', 'PORRE', 'NORDE'],
+  'DINHEIRO': ['INTEIRO', 'BREJEIRO', 'RASTEJEIRO', 'BANQUEIRO'],
+  'VIDA': ['FERIDA', 'DECIDA', 'QUERIDA', 'PARTIDA'],
+  'NOITE': ['AFOITE', 'COITE', 'AZERVI', 'DESLICHE'],
+  'FOME': ['NOME', 'HOME', 'CONSOME', 'RENOME']
+};
+
+function showRhymes(word) {
+  const modal = document.getElementById('rhymes-modal');
+  const modalWord = document.getElementById('modal-word');
+  const modalRhymes = document.getElementById('modal-rhymes');
+  
+  modalWord.textContent = word;
+  const rhymes = THEME_RHYMES[word] || [];
+  modalRhymes.innerHTML = rhymes.map(r => `<span class="rhyme-tag">${r}</span>`).join('');
+  
+  modal.classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('rhymes-modal').classList.add('hidden');
+}
+
+function checkAnswers() {
+  const inputs = document.querySelectorAll('.rhyme-input');
+  let correct = 0;
+  
+  inputs.forEach(input => {
+    const value = input.value.trim().toUpperCase();
+    const placeholder = input.placeholder.toUpperCase();
+    
+    const match = placeholder.match(/RIMA COM (\w+)/);
+    if (match) {
+      const targetWord = match[1];
+      const targetSound = getRhymeSound(targetWord.toLowerCase());
+      const inputSound = getRhymeSound(value.toLowerCase());
+      
+      if (targetSound && inputSound && targetSound === inputSound) {
+        input.classList.add('correct');
+        input.classList.remove('incorrect');
+        correct++;
+      } else {
+        input.classList.add('incorrect');
+        input.classList.remove('correct');
+      }
+    }
+  });
+  
+  if (correct === inputs.length) {
+    showToast('success', '🎉', 'Perfeito!', 'Você acertou todas as rimas!');
+  } else {
+    showToast('info', '💪', `${correct}/${inputs.length} corretas`, 'Continue praticando!');
+  }
+}
+</script>
+
+</body>
+</html>

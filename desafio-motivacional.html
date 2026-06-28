@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f97316">
+<title>RimaLab — Desafio Motivacional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="desafios.css">
+</head>
+<body>
+
+<div class="challenge-container">
+  <div class="challenge-header">
+    <a href="estilos.html" class="back-btn">← Voltar</a>
+    <div class="challenge-title">
+      <span class="challenge-emoji">💪</span>
+      <h1>Desafio Motivacional</h1>
+      <p class="challenge-subtitle">Rime sobre superação, força e motivação</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">🔑 Palavras-chave do Tema</h2>
+    <p class="section-desc">Use essas palavras nas suas rimas. Clique em cada uma para ver as rimas possíveis.</p>
+    <div class="keywords-grid">
+      <div class="keyword-card" onclick="showRhymes('FORÇA')">
+        <div class="keyword-main">FORÇA</div>
+        <div class="keyword-rhymes">MELHOR, DOR, VALOR</div>
+      </div>
+      <div class="keyword-card" onclick="showRhymes('VITÓRIA')">
+        <div class="keyword-main">VITÓRIA</div>
+        <div class="keyword-rhymes">HISTÓRIA, GLÓRIA, MEMÓRIA</div>
+      </div>
+      <div class="keyword-card" onclick="showRhymes('LUTAR')">
+        <div class="keyword-main">LUTAR</div>
+        <div class="keyword-rhymes">CONQUISTAR, SONHAR, VENCER</div>
+      </div>
+      <div class="keyword-card" onclick="showRhymes('CORAGEM')">
+        <div class="keyword-main">CORAGEM</div>
+        <div class="keyword-rhymes">VANTAGEM, SONHAR, ACREDITAR</div>
+      </div>
+      <div class="keyword-card" onclick="showRhymes('SUPERAR')">
+        <div class="keyword-main">SUPERAR</div>
+        <div class="keyword-rhymes">LUTAR, CONQUISTAR, ACREDITAR</div>
+      </div>
+      <div class="keyword-card" onclick="showRhymes('VENCER')">
+        <div class="keyword-main">VENCER</div>
+        <div class="keyword-rhymes">LUTAR, CONQUISTAR, ACREDITAR</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">📝 Exemplo de Rima Motivacional</h2>
+    <div class="example-box">
+      <p class="example-text">
+        "Eu tenho <span class="rhyme-highlight">FORÇA</span><br>
+        Pra superar a <span class="rhyme-highlight">DOR</span><br>
+        E mostrar meu <span class="rhyme-highlight">VALOR</span><br>
+        Sendo sempre <span class="rhyme-highlight">MELHOR</span>"
+      </p>
+    </div>
+    <p class="example-explanation">Note como todas as palavras rimam com o som "OR". Isso cria um flow poderoso e motivacional.</p>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">💬 Frases Motivacionais</h2>
+    <div class="verses-list">
+      <div class="verse-card">
+        <div class="verse-ref">Muhammad Ali</div>
+        <p class="verse-text">"Eu sou o maior!"</p>
+      </div>
+      <div class="verse-card">
+        <div class="verse-ref">Michael Jordan</div>
+        <p class="verse-text">"Eu posso aceitar tudo, menos desistir."</p>
+      </div>
+      <div class="verse-card">
+        <div class="verse-ref">Rocky Balboa</div>
+        <p class="verse-text">"Não é sobre quantas vezes você cai, mas quantas vezes você levanta."</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">🎯 Exercício Prático</h2>
+    <p class="section-desc">Complete as rimas usando o tema motivacional:</p>
+    
+    <div class="practice-exercise">
+      <div class="exercise-item">
+        <span>Eu vou _____</span>
+        <input type="text" placeholder="rima com LUTAR" class="rhyme-input">
+      </div>
+      <div class="exercise-item">
+        <span>Minha _____ é forte</span>
+        <input type="text" placeholder="rima com FORÇA" class="rhyme-input">
+      </div>
+      <div class="exercise-item">
+        <span>Eu vou _____</span>
+        <input type="text" placeholder="rima com VENCER" class="rhyme-input">
+      </div>
+      <button class="btn-check" onclick="checkAnswers()">Verificar Respostas</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">📺 Vídeo de Inspiração</h2>
+    <a href="https://www.youtube.com/results?search_query=rap+motivacional+superação" target="_blank" class="video-card">
+      <div class="video-icon">▶️</div>
+      <div class="video-info">
+        <h3>Rap Motivacional - Superação</h3>
+        <p>Veja como outros artistas rimam sobre superação</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="practice-cta">
+    <a href="praticar.html?theme=motivacional" class="btn-practice">🎤 Praticar Tema Motivacional</a>
+  </div>
+</div>
+
+<div id="rhymes-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="modal-word">FORÇA</h2>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <h3>Rimas possíveis:</h3>
+      <div id="modal-rhymes" class="rhymes-list"></div>
+    </div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script>
+const THEME_RHYMES = {
+  'FORÇA': ['MELHOR', 'DOR', 'VALOR', 'BOLOR', 'PIOR'],
+  'VITÓRIA': ['HISTÓRIA', 'GLÓRIA', 'MEMÓRIA', 'TRAJETÓRIA'],
+  'LUTAR': ['CONQUISTAR', 'SONHAR', 'VENCER', 'ACREDITAR'],
+  'CORAGEM': ['VANTAGEM', 'SONHAR', 'LUTAR', 'ACREDITAR'],
+  'SUPERAR': ['LUTAR', 'CONQUISTAR', 'ACREDITAR', 'VENCER'],
+  'VENCER': ['LUTAR', 'CONQUISTAR', 'ACREDITAR', 'SUPERAR']
+};
+
+function showRhymes(word) {
+  const modal = document.getElementById('rhymes-modal');
+  const modalWord = document.getElementById('modal-word');
+  const modalRhymes = document.getElementById('modal-rhymes');
+  
+  modalWord.textContent = word;
+  const rhymes = THEME_RHYMES[word] || [];
+  modalRhymes.innerHTML = rhymes.map(r => `<span class="rhyme-tag">${r}</span>`).join('');
+  
+  modal.classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('rhymes-modal').classList.add('hidden');
+}
+
+function checkAnswers() {
+  const inputs = document.querySelectorAll('.rhyme-input');
+  let correct = 0;
+  
+  inputs.forEach(input => {
+    const value = input.value.trim().toUpperCase();
+    const placeholder = input.placeholder.toUpperCase();
+    
+    const match = placeholder.match(/RIMA COM (\w+)/);
+    if (match) {
+      const targetWord = match[1];
+      const targetSound = getRhymeSound(targetWord.toLowerCase());
+      const inputSound = getRhymeSound(value.toLowerCase());
+      
+      if (targetSound && inputSound && targetSound === inputSound) {
+        input.classList.add('correct');
+        input.classList.remove('incorrect');
+        correct++;
+      } else {
+        input.classList.add('incorrect');
+        input.classList.remove('correct');
+      }
+    }
+  });
+  
+  if (correct === inputs.length) {
+    showToast('success', '🎉', 'Perfeito!', 'Você acertou todas as rimas!');
+  } else {
+    showToast('info', '💪', `${correct}/${inputs.length} corretas`, 'Continue praticando!');
+  }
+}
+</script>
+
+</body>
+</html>

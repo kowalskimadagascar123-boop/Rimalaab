@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RimaLab - Otimizado para Mobile</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+  color: #fff;
+  min-height: 100vh;
+  padding: 20px;
+}
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+h1 {
+  text-align: center;
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.subtitle {
+  text-align: center;
+  color: #a0a0a0;
+  margin-bottom: 40px;
+  font-size: 1.1em;
+}
+.section {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+.section h2 {
+  color: #f97316;
+  margin-bottom: 15px;
+  font-size: 1.5em;
+}
+.section h3 {
+  color: #fb923c;
+  margin: 15px 0 10px 0;
+  font-size: 1.2em;
+}
+.section p {
+  color: #c0c0c0;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+.section ul {
+  list-style: none;
+  padding: 0;
+}
+.section li {
+  padding: 8px 0 8px 25px;
+  position: relative;
+  color: #c0c0c0;
+  line-height: 1.6;
+}
+.section li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #22c55e;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+.highlight {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(168, 85, 247, 0.1));
+  border: 1px solid rgba(249, 115, 22, 0.3);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0;
+}
+.highlight p {
+  color: #fff;
+  font-weight: 500;
+  margin: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #f97316;
+  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.2);
+}
+.card-icon {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+.card h4 {
+  color: #f97316;
+  margin-bottom: 8px;
+}
+.card p {
+  color: #a0a0a0;
+  font-size: 0.9em;
+}
+.cta {
+  display: block;
+  text-align: center;
+  margin: 30px 0;
+  padding: 18px 40px;
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+  color: #000;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 1.1em;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+}
+.cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(249, 115, 22, 0.5);
+}
+.credits {
+  text-align: center;
+  margin-top: 30px;
+  padding: 20px;
+  background: rgba(249, 115, 22, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(249, 115, 22, 0.3);
+}
+.credits p {
+  color: #c0c0c0;
+  margin: 5px 0;
+}
+.credits strong {
+  color: #fb923c;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>📱 RimaLab - Mobile First</h1>
+  <p class="subtitle">Otimizado para Android, iPhone, Tablet e Computador</p>
+
+  <div class="section">
+    <h2>🎯 Seleção de Dispositivo</h2>
+    <p>Agora o onboarding pergunta em qual dispositivo você está para otimizar a experiência:</p>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h4>Android</h4>
+        <p>Celular Android</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <h4>iPhone</h4>
+        <p>Celular Apple</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📲</div>
+        <h4>Tablet</h4>
+        <p>Tablet ou iPad</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💻</div>
+        <h4>Computador</h4>
+        <p>Desktop ou notebook</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>✨ Otimizações Mobile</h2>
+    <h3>Meta Tags e Viewport</h3>
+    <ul>
+      <li>viewport-fit=cover para telas com notch</li>
+      <li>maximum-scale=5.0 para zoom acessível</li>
+      <li>user-scalable=yes para acessibilidade</li>
+      <li>mobile-web-app-capable para modo fullscreen</li>
+      <li>apple-mobile-web-app-capable para iOS</li>
+      <li>theme-color para barra de status</li>
+    </ul>
+
+    <h3>CSS Mobile-First</h3>
+    <ul>
+      <li>Estilos base para mobile (320px+)</li>
+      <li>Breakpoints: 768px (tablet), 1024px (desktop)</li>
+      <li>height: 100dvh (dynamic viewport height)</li>
+      <li>-webkit-overflow-scrolling: touch para scroll suave</li>
+      <li>-webkit-tap-highlight-color: transparent (sem flash azul)</li>
+      <li>-webkit-font-smoothing para fontes nítidas</li>
+      <li>Botões com padding adequado para toque (mínimo 44x44px)</li>
+      <li>Áreas de toque grandes e espaçadas</li>
+    </ul>
+
+    <h3>Layout Responsivo</h3>
+    <ul>
+      <li>Sidebar colapsada em mobile (60px com ícones)</li>
+      <li>Grid de cards: 1 coluna (mobile) → 2 (tablet) → 3 (desktop)</li>
+      <li>Câmera com aspect-ratio 4:3 (mobile) → 16:10 (tablet+)</li>
+      <li>Toast centralizado em mobile, lateral em desktop</li>
+      <li>Fontes com clamp() para escalar suavemente</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>🎨 Melhorias de UX Mobile</h2>
+    <ul>
+      <li>Onboarding com 7 passos (inclui seleção de dispositivo)</li>
+      <li>Termos de uso interativos com cards animados</li>
+      <li>Scroll suave com -webkit-overflow-scrolling</li>
+      <li>Sem zoom acidental em inputs (font-size mínimo 16px)</li>
+      <li>Feedback visual em todos os toques</li>
+      <li>Animações otimizadas para performance mobile</li>
+      <li>Bottom controls com max-height e scroll em camera.html</li>
+      <li>Transcript box com scroll em camera.html</li>
+    </ul>
+  </div>
+
+  <div class="highlight">
+    <p><strong>Resultado:</strong> Site 100% responsivo e otimizado para mobile, funcionando perfeitamente em Android, iPhone, Tablet e Computador!</p>
+  </div>
+
+  <a href="index.html" class="cta">Ver Site Completo →</a>
+
+  <div class="credits">
+    <p><strong>Desenvolvido por:</strong> Kowalski e Luquita</p>
+    <p style="font-size: 0.85em; margin-top: 10px;">© 2025 RimaLab - Todos os direitos reservados</p>
+  </div>
+</div>
+</body>
+</html>

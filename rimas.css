@@ -1,0 +1,110 @@
+/* === RIMAS CSS - Mobile First === */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050508;--bg2:#0c0c14;--bg3:#14141f;
+  --surface:#1a1a2e;--surface2:#22223a;
+  --accent:#f97316;--accent2:#fb923c;
+  --accent-glow:rgba(249,115,22,0.12);
+  --green:#22c55e;--red:#ef4444;--yellow:#eab308;--blue:#3b82f6;--purple:#a855f7;
+  --text:#f0f0f5;--text2:#a0a0b8;--text3:#606078;
+  --border:#2a2a40;--r:14px;--r-lg:22px;
+  --font-d:'Bricolage Grotesque',sans-serif;
+  --font-b:'DM Sans',sans-serif;
+  --font-m:'JetBrains Mono',monospace;
+}
+html,body{height:100%;overrimas-x:hidden;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding-bottom:100px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+.rimas-container{max-width:800px;margin:0 auto;padding:1rem}
+
+/* === HEADER === */
+.rimas-header{margin-bottom:2rem;animation:fadeUp .5s ease}
+.back-btn{display:inline-block;color:var(--accent);text-decoration:none;font-size:.9rem;margin-bottom:1rem;padding:8px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);transition:all .3s}
+.back-btn:hover{background:var(--accent-glow);border-color:var(--accent)}
+.rimas-title{text-align:center}
+.rimas-emoji{font-size:4rem;display:block;margin-bottom:1rem;animation:pulse 2s ease infinite}
+.rimas-title h1{font-family:var(--font-d);font-size:2.5rem;font-weight:800;margin-bottom:.5rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.rimas-subtitle{color:var(--text2);font-size:1rem}
+
+/* === SECTIONS === */
+.section{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.5rem;margin-bottom:1.5rem;animation:fadeUp .5s ease .2s both}
+.section-title{font-family:var(--font-d);font-size:1.3rem;font-weight:700;margin-bottom:1rem}
+.rimas-text{color:var(--text2);font-size:.95rem;line-height:1.7;margin-bottom:1.5rem}
+
+/* === RIMAS COMPONENTS === */
+.rimas-components{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.component-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1rem;text-align:center;transition:all .3s}
+.component-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.component-icon{font-size:2rem;margin-bottom:.5rem}
+.component-card h3{font-family:var(--font-d);font-size:1rem;margin-bottom:.3rem}
+.component-card p{font-size:.8rem;color:var(--text2)}
+
+/* === RIMAS TYPES === */
+.rimas-type{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;margin-bottom:1rem}
+.rimas-type-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+.rimas-type-header h3{font-family:var(--font-d);font-size:1.1rem}
+.difficulty{padding:.3rem .8rem;border-radius:100px;font-size:.75rem;font-weight:600}
+.difficulty.easy{background:var(--green);color:#000}
+.difficulty.medium{background:var(--yellow);color:#000}
+.difficulty.hard{background:var(--red);color:#fff}
+.rimas-description{color:var(--text2);font-size:.9rem;margin-bottom:1rem}
+.rimas-example{background:var(--surface);border-left:4px solid var(--accent);padding:1rem;border-radius:0 var(--r) var(--r) 0}
+.beat-line{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
+.syllable{background:var(--accent-glow);padding:.4rem .8rem;border-radius:var(--r);font-family:var(--font-m);font-size:.9rem;font-weight:600;transition:all .3s}
+.syllable.fast{background:var(--red);color:#fff}
+.syllable.slow{background:var(--blue);color:#fff}
+.syllable.medium{background:var(--yellow);color:#000}
+.syllable.faster{background:var(--purple);color:#fff}
+.pause{color:var(--text3);font-size:1.5rem}
+.rimas-tip{color:var(--text2);font-size:.85rem;font-style:italic}
+
+/* === EXERCISES === */
+.exercise{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;margin-bottom:1rem}
+.exercise h3{font-family:var(--font-d);font-size:1.1rem;margin-bottom:.8rem}
+.exercise > p{color:var(--text2);font-size:.9rem;margin-bottom:1rem}
+.practice-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;text-align:center;margin-bottom:1rem}
+.practice-text{font-family:var(--font-m);font-size:1.1rem;font-weight:600;color:var(--accent);margin-bottom:1rem;line-height:1.8}
+.btn-practice{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;border:none;padding:.8rem 1.5rem;border-radius:var(--r);font-family:var(--font-d);font-size:.95rem;font-weight:600;cursor:pointer;transition:all .3s}
+.btn-practice:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(249,115,22,.3)}
+.exercise-tip{color:var(--text2);font-size:.85rem;font-style:italic}
+
+/* === VIDEOS === */
+.videos-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+.video-card{display:flex;align-items:center;gap:1rem;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1rem;text-decoration:none;color:var(--text);transition:all .3s}
+.video-card:hover{border-color:var(--accent);background:var(--accent-glow);transform:translateX(5px)}
+.video-icon{font-size:2rem;flex-shrink:0}
+.video-info h3{font-family:var(--font-d);font-size:1rem;margin-bottom:.2rem}
+.video-info p{font-size:.8rem;color:var(--text2)}
+
+/* === TIPS === */
+.tips-list{display:flex;flex-direction:column;gap:1rem}
+.tip-item{display:flex;gap:1rem;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1rem}
+.tip-icon{font-size:1.5rem;flex-shrink:0}
+.tip-item p{color:var(--text2);font-size:.9rem;line-height:1.6}
+.tip-item strong{color:var(--text)}
+
+/* === PRACTICE CTA === */
+.practice-cta{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);padding:1rem;text-align:center;z-index:100}
+.btn-practice-cta{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;padding:1rem 2rem;border-radius:100px;text-decoration:none;font-family:var(--font-d);font-size:1.1rem;font-weight:700;transition:all .3s;box-shadow:0 5px 20px rgba(249,115,22,.3)}
+.btn-practice-cta:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(249,115,22,.5)}
+
+/* === TOAST === */
+.toast{position:fixed;top:20px;right:20px;left:20px;z-index:2000;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.5);max-width:400px;margin:0 auto}
+.toast.hidden{display:none !important}
+.toast.success{border-left:3px solid var(--green)}
+.toast.info{border-left:3px solid var(--blue)}
+.toast-icon{font-size:1.3rem;flex-shrink:0}
+.toast-text h4{font-family:var(--font-d);font-size:.85rem;margin-bottom:2px}
+.toast-text p{font-size:.75rem;color:var(--text2)}
+
+/* === TABLET === */
+@media(min-width:768px){
+  .rimas-container{padding:2rem}
+  .rimas-components{grid-template-columns:repeat(4,1fr)}
+  .videos-grid{grid-template-columns:repeat(3,1fr)}
+  .practice-cta{position:static;background:transparent;border-top:none;padding:2rem 0}
+  body{padding-bottom:0}
+}

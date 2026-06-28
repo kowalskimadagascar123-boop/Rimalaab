@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo do Sistema de Perfil - RimaLab</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #050508 0%, #0c0c14 100%);
+    color: #f0f0f5;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  h1 {
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #f97316, #fb923c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .subtitle {
+    text-align: center;
+    color: #a0a0b8;
+    margin-bottom: 40px;
+    font-size: 1.1em;
+  }
+  
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  
+  .demo-card {
+    background: rgba(26, 26, 46, 0.5);
+    border: 1px solid #2a2a40;
+    border-radius: 16px;
+    padding: 25px;
+    transition: all 0.3s;
+  }
+  
+  .demo-card:hover {
+    transform: translateY(-5px);
+    border-color: #f97316;
+    box-shadow: 0 10px 30px rgba(249, 115, 22, 0.2);
+  }
+  
+  .demo-card h2 {
+    color: #f97316;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+  }
+  
+  .demo-card p {
+    color: #a0a0b8;
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+  
+  .demo-card ul {
+    list-style: none;
+    margin-bottom: 20px;
+  }
+  
+  .demo-card li {
+    color: #f0f0f5;
+    padding: 8px 0;
+    padding-left: 25px;
+    position: relative;
+  }
+  
+  .demo-card li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #22c55e;
+    font-weight: bold;
+  }
+  
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #f97316, #fb923c);
+    color: #000;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(249, 115, 22, 0.3);
+  }
+  
+  .btn-secondary {
+    background: transparent;
+    border: 2px solid #f97316;
+    color: #f97316;
+  }
+  
+  .btn-secondary:hover {
+    background: rgba(249, 115, 22, 0.1);
+  }
+  
+  .features {
+    background: rgba(26, 26, 46, 0.5);
+    border: 1px solid #2a2a40;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 40px;
+  }
+  
+  .features h2 {
+    color: #f97316;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+    text-align: center;
+  }
+  
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+  
+  .feature-item {
+    text-align: center;
+    padding: 20px;
+  }
+  
+  .feature-icon {
+    font-size: 3em;
+    margin-bottom: 15px;
+  }
+  
+  .feature-item h3 {
+    color: #fb923c;
+    margin-bottom: 10px;
+  }
+  
+  .feature-item p {
+    color: #a0a0b8;
+    font-size: 0.95em;
+  }
+  
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  
+  .stat-card {
+    background: rgba(26, 26, 46, 0.5);
+    border: 1px solid #2a2a40;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+  }
+  
+  .stat-number {
+    font-size: 3em;
+    font-weight: bold;
+    background: linear-gradient(135deg, #f97316, #fb923c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+  
+  .stat-label {
+    color: #a0a0b8;
+    font-size: 1.1em;
+  }
+  
+  .cta {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(251, 146, 60, 0.1));
+    border: 1px solid rgba(249, 115, 22, 0.3);
+    border-radius: 16px;
+    margin-bottom: 40px;
+  }
+  
+  .cta h2 {
+    color: #f97316;
+    margin-bottom: 15px;
+    font-size: 2em;
+  }
+  
+  .cta p {
+    color: #a0a0b8;
+    margin-bottom: 25px;
+    font-size: 1.1em;
+  }
+  
+  .cta-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .cta-buttons .btn {
+    width: auto;
+    min-width: 200px;
+  }
+  
+  .footer {
+    text-align: center;
+    color: #606078;
+    padding: 20px;
+    border-top: 1px solid #2a2a40;
+  }
+  
+  .footer a {
+    color: #f97316;
+    text-decoration: none;
+  }
+  
+  .footer a:hover {
+    text-decoration: underline;
+  }
+  
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 2em;
+    }
+    
+    .demo-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .stats {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎮 Sistema de Perfil</h1>
+    <p class="subtitle">Sistema completo de perfil de usuário inspirado no Google Play Games</p>
+    
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-number">8</div>
+        <div class="stat-label">Conquistas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">16</div>
+        <div class="stat-label">Avatares</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Níveis</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Customizável</div>
+      </div>
+    </div>
+    
+    <div class="demo-grid">
+      <div class="demo-card">
+        <h2>👤 Meu Perfil</h2>
+        <p>Edite seu perfil, personalize seu avatar, acompanhe seu progresso e gerencie suas configurações de privacidade.</p>
+        <ul>
+          <li>Avatar personalizável</li>
+          <li>Nome e tagline</li>
+          <li>Bio e estilo favorito</li>
+          <li>Estatísticas completas</li>
+          <li>Conquistas desbloqueadas</li>
+          <li>Histórico de atividades</li>
+          <li>Controle de privacidade</li>
+        </ul>
+        <a href="perfil.html" class="btn">Ver Meu Perfil</a>
+      </div>
+      
+      <div class="demo-card">
+        <h2>👥 Ver Perfis</h2>
+        <p>Veja o perfil de outros usuários, suas conquistas e estatísticas (se o perfil for público).</p>
+        <ul>
+          <li>Visualização pública</li>
+          <li>Respeita privacidade</li>
+          <li>Conquistas visíveis</li>
+          <li>Estatísticas do usuário</li>
+          <li>Histórico de atividades</li>
+          <li>Nível e XP</li>
+          <li>Mensagem "Perfil Privado"</li>
+        </ul>
+        <a href="ver-perfil.html?id=teste" class="btn">Ver Perfil de Teste</a>
+      </div>
+      
+      <div class="demo-card">
+        <h2>🧪 Testar Sistema</h2>
+        <p>Página interativa para testar todas as funcionalidades do sistema de perfil em tempo real.</p>
+        <ul>
+          <li>Resetar perfil</li>
+          <li>Adicionar XP</li>
+          <li>Incrementar estatísticas</li>
+          <li>Adicionar ao histórico</li>
+          <li>Visualizar perfil JSON</li>
+          <li>Preview visual</li>
+          <li>Testes em tempo real</li>
+        </ul>
+        <a href="teste-perfil.html" class="btn">Testar Sistema</a>
+      </div>
+    </div>
+    
+    <div class="features">
+      <h2>✨ Funcionalidades</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">🎯</div>
+          <h3>Sistema de Níveis</h3>
+          <p>Ganhe XP e suba de nível. Cada 1000 XP = 1 nível.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🏆</div>
+          <h3>Conquistas</h3>
+          <p>8 conquistas para desbloquear conforme seu progresso.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📊</div>
+          <h3>Estatísticas</h3>
+          <p>Acompanhe rimas, sessões, lições e tempo de prática.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📜</div>
+          <h3>Histórico</h3>
+          <p>Veja suas últimas 50 atividades com detalhes completos.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔒</div>
+          <h3>Privacidade</h3>
+          <p>Controle quem pode ver seu perfil e suas informações.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🎨</div>
+          <h3>Personalização</h3>
+          <p>16 avatares, nome, tagline, bio e estilo favorito.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="cta">
+      <h2>🚀 Comece Agora!</h2>
+      <p>Crie seu perfil, personalize seu avatar e comece a acompanhar seu progresso no RimaLab!</p>
+      <div class="cta-buttons">
+        <a href="perfil.html" class="btn">Criar Meu Perfil</a>
+        <a href="praticar.html" class="btn btn-secondary">Ir para Prática</a>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>Sistema de Perfil - RimaLab | Desenvolvido por <a href="#">Kowalski</a> e <a href="#">Luquita</a></p>
+      <p style="margin-top: 10px;">
+        <a href="index.html">Início</a> | 
+        <a href="SISTEMA-PERFIL.md">Documentação</a> | 
+        <a href="README-PERFIL.md">README</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

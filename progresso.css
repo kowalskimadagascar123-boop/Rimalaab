@@ -1,0 +1,67 @@
+/* === PROGRESSO CSS - Mobile First === */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050508;--bg2:#0c0c14;--bg3:#14141f;
+  --surface:#1a1a2e;--surface2:#22223a;
+  --accent:#f97316;--accent2:#fb923c;
+  --accent-glow:rgba(249,115,22,0.12);
+  --green:#22c55e;--red:#ef4444;--yellow:#eab308;--blue:#3b82f6;--purple:#a855f7;
+  --text:#f0f0f5;--text2:#a0a0b8;--text3:#606078;
+  --border:#2a2a40;--r:14px;--r-lg:22px;
+  --font-d:'Bricolage Grotesque',sans-serif;
+  --font-b:'DM Sans',sans-serif;
+  --font-m:'JetBrains Mono',monospace;
+}
+html,body{height:100%;overflow:hidden;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 0% 100%,rgba(59,130,246,.04),transparent);pointer-events:none}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+
+.app-layout{display:flex;height:100vh;height:100dvh}
+.sidebar{width:60px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:1rem .5rem;flex-shrink:0}
+.sidebar-logo{font-family:var(--font-d);font-size:1rem;font-weight:800;margin-bottom:1rem;text-align:center}
+.sidebar-logo span{color:var(--accent)}
+.sidebar-user{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;background:var(--surface);border-radius:var(--r);margin-bottom:1rem}
+.sidebar-user .avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--purple));display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#000}
+.sidebar-nav{display:flex;flex-direction:column;gap:4px;flex:1}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:8px;color:var(--text2);text-decoration:none;font-size:.7rem;transition:all .2s;text-align:center}
+.nav-item:hover{background:var(--surface);color:var(--text)}
+.nav-item.active{background:var(--accent-glow);color:var(--accent);font-weight:600}
+.sidebar-footer{border-top:1px solid var(--border);padding-top:.8rem;margin-top:.8rem}
+
+.main{flex:1;overflow-y:auto;padding:1rem;-webkit-overflow-scrolling:touch}
+.page-header{margin-bottom:1rem;animation:fadeUp .5s ease}
+.page-label{font-family:var(--font-m);font-size:.65rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem}
+.page-header h1{font-family:var(--font-d);font-size:1.5rem;font-weight:800}
+
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-bottom:1.5rem}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.2rem;text-align:center;transition:all .3s}
+.stat-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.stat-card .sv{font-family:var(--font-d);font-size:1.6rem;font-weight:800;color:var(--accent)}
+.stat-card .sl{font-size:.7rem;color:var(--text3);margin-top:.2rem}
+
+.history-list{display:flex;flex-direction:column;gap:.5rem}
+.history-item{display:flex;align-items:center;gap:.8rem;padding:.8rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);transition:all .2s}
+.history-item:hover{border-color:var(--border2);background:var(--surface2)}
+.history-item .h-score{font-family:var(--font-d);font-size:1.2rem;font-weight:700;min-width:40px}
+.history-item .h-info{flex:1}
+.history-item .h-info div:first-child{font-size:.8rem}
+.history-item .h-date{font-size:.65rem;color:var(--text3);margin-top:2px}
+
+/* === TABLET === */
+@media(min-width:768px){
+  .sidebar{width:200px;padding:1.5rem 1rem}
+  .sidebar-logo{font-size:1.2rem;text-align:left}
+  .sidebar-user{flex-direction:row}
+  .nav-item{flex-direction:row;justify-content:flex-start;font-size:.85rem}
+  .main{padding:2rem}
+  .page-header h1{font-size:1.8rem}
+  .stats-grid{grid-template-columns:repeat(3,1fr)}
+}
+
+/* === DESKTOP === */
+@media(min-width:1024px){
+  .stats-grid{grid-template-columns:repeat(6,1fr)}
+}

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teste do Sistema de Perfil - RimaLab</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #050508;
+    color: #f0f0f5;
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  h1 {
+    color: #f97316;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  
+  .test-section {
+    background: #1a1a2e;
+    border: 1px solid #2a2a40;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .test-section h2 {
+    color: #fb923c;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+  }
+  
+  .test-section p {
+    color: #a0a0b8;
+    margin-bottom: 15px;
+  }
+  
+  button {
+    background: linear-gradient(135deg, #f97316, #fb923c);
+    color: #000;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px;
+    transition: all 0.3s;
+  }
+  
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(249, 115, 22, 0.3);
+  }
+  
+  button:active {
+    transform: translateY(0);
+  }
+  
+  .result {
+    background: #0c0c14;
+    border: 1px solid #2a2a40;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  
+  .success {
+    border-left: 4px solid #22c55e;
+  }
+  
+  .info {
+    border-left: 4px solid #3b82f6;
+  }
+  
+  .warning {
+    border-left: 4px solid #eab308;
+  }
+  
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 30px 0;
+  }
+  
+  .nav-links a {
+    background: #1a1a2e;
+    color: #f0f0f5;
+    padding: 15px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: 1px solid #2a2a40;
+    transition: all 0.3s;
+  }
+  
+  .nav-links a:hover {
+    border-color: #f97316;
+    background: #22223a;
+    transform: translateY(-2px);
+  }
+  
+  .profile-preview {
+    background: #0c0c14;
+    border: 1px solid #2a2a40;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+  }
+  
+  .profile-header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .profile-avatar {
+    font-size: 4em;
+    margin-bottom: 10px;
+  }
+  
+  .profile-name {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #f97316;
+  }
+  
+  .profile-tagline {
+    color: #a0a0b8;
+    font-style: italic;
+  }
+  
+  .profile-level {
+    margin: 15px 0;
+  }
+  
+  .level-badge {
+    background: linear-gradient(135deg, #f97316, #fb923c);
+    color: #000;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    display: inline-block;
+  }
+  
+  .xp-bar {
+    background: #1a1a2e;
+    height: 10px;
+    border-radius: 5px;
+    margin: 10px 0;
+    overflow: hidden;
+  }
+  
+  .xp-fill {
+    background: linear-gradient(90deg, #f97316, #fb923c);
+    height: 100%;
+    transition: width 0.5s;
+  }
+  
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+  }
+  
+  .stat-item {
+    background: #1a1a2e;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  
+  .stat-value {
+    font-size: 2em;
+    font-weight: bold;
+    color: #f97316;
+  }
+  
+  .stat-label {
+    color: #a0a0b8;
+    font-size: 0.9em;
+  }
+</style>
+</head>
+<body>
+  <h1>🎮 Teste do Sistema de Perfil</h1>
+  
+  <div class="nav-links">
+    <a href="perfil.html">👤 Ver Meu Perfil</a>
+    <a href="ver-perfil.html?id=teste">👥 Ver Perfil de Teste</a>
+    <a href="praticar.html">🎤 Ir para Prática</a>
+    <a href="index.html">🏠 Página Inicial</a>
+  </div>
+  
+  <div class="test-section">
+    <h2>1️⃣ Criar/Resetar Perfil</h2>
+    <p>Cria um novo perfil ou reseta o perfil atual para o estado inicial.</p>
+    <button onclick="resetProfile()">🔄 Resetar Perfil</button>
+    <div id="reset-result" class="result"></div>
+  </div>
+  
+  <div class="test-section">
+    <h2>2️⃣ Adicionar XP</h2>
+    <p>Adiciona XP ao perfil para testar o sistema de níveis.</p>
+    <button onclick="addXPTest(50)">+50 XP</button>
+    <button onclick="addXPTest(100)">+100 XP</button>
+    <button onclick="addXPTest(500)">+500 XP</button>
+    <button onclick="addXPTest(1000)">+1000 XP</button>
+    <div id="xp-result" class="result"></div>
+  </div>
+  
+  <div class="test-section">
+    <h2>3️⃣ Incrementar Estatísticas</h2>
+    <p>Incrementa as estatísticas do perfil.</p>
+    <button onclick="addStatTest('rimas')">+1 Rima</button>
+    <button onclick="addStatTest('sessoes')">+1 Sessão</button>
+    <button onclick="addStatTest('licoes')">+1 Lição</button>
+    <button onclick="addStatTest('tempo', 10)">+10 min Tempo</button>
+    <div id="stat-result" class="result"></div>
+  </div>
+  
+  <div class="test-section">
+    <h2>4️⃣ Adicionar ao Histórico</h2>
+    <p>Adiciona uma atividade ao histórico do perfil.</p>
+    <button onclick="addHistoryTest('rima')">🎤 Nova Rima</button>
+    <button onclick="addHistoryTest('sessao')">🎯 Sessão Completa</button>
+    <button onclick="addHistoryTest('licao')">📚 Lição Completa</button>
+    <div id="history-result" class="result"></div>
+  </div>
+  
+  <div class="test-section">
+    <h2>5️⃣ Visualizar Perfil Atual</h2>
+    <p>Mostra o perfil atual em formato JSON.</p>
+    <button onclick="showProfile()">👁️ Ver Perfil</button>
+    <div id="profile-result" class="result"></div>
+  </div>
+  
+  <div class="test-section">
+    <h2>6️⃣ Preview do Perfil</h2>
+    <p>Preview visual do perfil atual.</p>
+    <button onclick="showProfilePreview()">🎨 Mostrar Preview</button>
+    <div id="profile-preview" class="profile-preview" style="display:none;"></div>
+  </div>
+  
+  <script src="shared.js"></script>
+  <script>
+    function resetProfile() {
+      localStorage.removeItem('rimalab-profile');
+      const profile = getProfile();
+      document.getElementById('reset-result').innerHTML = `
+        <div class="success">✅ Perfil resetado com sucesso!</div>
+        <pre>${JSON.stringify(profile, null, 2)}</pre>
+      `;
+    }
+    
+    function addXPTest(amount) {
+      const newXP = addXP(amount);
+      const profile = getProfile();
+      const level = Math.floor(newXP / 1000) + 1;
+      const currentLevelXP = newXP % 1000;
+      
+      document.getElementById('xp-result').innerHTML = `
+        <div class="success">✅ +${amount} XP adicionado!</div>
+        <div class="info">📊 XP Total: ${newXP}</div>
+        <div class="info">🎯 Nível: ${level}</div>
+        <div class="info">📈 Progresso: ${currentLevelXP}/1000 XP</div>
+      `;
+    }
+    
+    function addStatTest(stat, value = 1) {
+      addStat(stat, value);
+      const profile = getProfile();
+      
+      document.getElementById('stat-result').innerHTML = `
+        <div class="success">✅ +${value} ${stat} adicionado!</div>
+        <div class="info">📊 Estatísticas atuais:</div>
+        <pre>${JSON.stringify(profile.stats, null, 2)}</pre>
+      `;
+    }
+    
+    function addHistoryTest(type) {
+      let item;
+      
+      if (type === 'rima') {
+        item = {
+          icon: '🎤',
+          title: 'Nova rima criada',
+          description: 'Rima sobre amor',
+          score: Math.floor(Math.random() * 40) + 60
+        };
+      } else if (type === 'sessao') {
+        item = {
+          icon: '🎯',
+          title: 'Sessão de prática completa',
+          description: 'Sessão de 15 minutos'
+        };
+      } else if (type === 'licao') {
+        item = {
+          icon: '📚',
+          title: 'Lição completa',
+          description: 'O que é Rima?'
+        };
+      }
+      
+      addHistoryItem(item);
+      const profile = getProfile();
+      
+      document.getElementById('history-result').innerHTML = `
+        <div class="success">✅ Atividade adicionada ao histórico!</div>
+        <div class="info">📜 Total de atividades: ${profile.history.length}</div>
+        <div class="info">🕐 Última atividade: ${new Date(profile.history[0].date).toLocaleString('pt-BR')}</div>
+      `;
+    }
+    
+    function showProfile() {
+      const profile = getProfile();
+      document.getElementById('profile-result').innerHTML = `
+        <div class="info">👤 Perfil atual:</div>
+        <pre>${JSON.stringify(profile, null, 2)}</pre>
+      `;
+    }
+    
+    function showProfilePreview() {
+      const profile = getProfile();
+      const level = Math.floor(profile.xp / 1000) + 1;
+      const currentLevelXP = profile.xp % 1000;
+      const progress = (currentLevelXP / 1000) * 100;
+      
+      document.getElementById('profile-preview').style.display = 'block';
+      document.getElementById('profile-preview').innerHTML = `
+        <div class="profile-header">
+          <div class="profile-avatar">${profile.avatar}</div>
+          <div class="profile-name">${profile.name}</div>
+          <div class="profile-tagline">${profile.tagline}</div>
+          <div class="profile-level">
+            <span class="level-badge">Nível ${level}</span>
+            <div class="xp-bar">
+              <div class="xp-fill" style="width: ${progress}%"></div>
+            </div>
+            <div style="color: #a0a0b8; font-size: 0.9em;">${currentLevelXP}/1000 XP</div>
+          </div>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-value">${profile.stats.rimas}</div>
+            <div class="stat-label">Rimas</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">${profile.stats.sessoes}</div>
+            <div class="stat-label">Sessões</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">${profile.stats.licoes}</div>
+            <div class="stat-label">Lições</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">${profile.stats.tempo}min</div>
+            <div class="stat-label">Tempo</div>
+          </div>
+        </div>
+        
+        <div style="margin-top: 20px; text-align: center;">
+          <div style="color: #a0a0b8; margin-bottom: 10px;">Últimas atividades:</div>
+          ${profile.history.slice(0, 3).map(h => `
+            <div style="background: #1a1a2e; padding: 10px; border-radius: 8px; margin: 5px 0; text-align: left;">
+              <strong>${h.icon} ${h.title}</strong>
+              <div style="color: #a0a0b8; font-size: 0.9em;">${h.description}</div>
+              ${h.score ? `<div style="color: #f97316; font-weight: bold;">Score: ${h.score}</div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+    
+    // Inicializar
+    document.addEventListener('DOMContentLoaded', () => {
+      showProfile();
+    });
+  </script>
+</body>
+</html>

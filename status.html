@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Status do Servidor</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #050508;
+    color: #f0f0f5;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .status {
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+  }
+  .online {
+    background: rgba(34, 197, 94, 0.1);
+    border-left: 4px solid #22c55e;
+  }
+  .offline {
+    background: rgba(239, 68, 68, 0.1);
+    border-left: 4px solid #ef4444;
+  }
+  .info {
+    background: rgba(59, 130, 246, 0.1);
+    border-left: 4px solid #3b82f6;
+    padding: 15px;
+    margin: 10px 0;
+  }
+  button {
+    padding: 12px 24px;
+    margin: 5px;
+    border: none;
+    border-radius: 6px;
+    background: #f97316;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  button:hover {
+    background: #fb923c;
+  }
+  pre {
+    background: #1a1a2e;
+    padding: 15px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+  <h1>🔍 Status do Servidor</h1>
+  
+  <div id="server-status" class="status offline">
+    <h2>Verificando servidor...</h2>
+  </div>
+  
+  <div class="info">
+    <h3>📋 Informações</h3>
+    <p><strong>Servidor:</strong> Python HTTP Server na porta 3000</p>
+    <p><strong>Diretório:</strong> /workspace/output</p>
+    <p><strong>Arquivos:</strong> index.html, index.css, onboarding.html, etc.</p>
+  </div>
+  
+  <div>
+    <h3>🧪 Testes</h3>
+    <button onclick="testServer()">Testar Servidor</button>
+    <button onclick="testCSS()">Testar CSS do MuleRun</button>
+    <button onclick="testOnboarding()">Testar Onboarding</button>
+    <button onclick="openIndex()">Abrir Index</button>
+  </div>
+  
+  <div id="results"></div>
+  
+  <script>
+    function checkServer() {
+      const xhr = new XMLHttpRequest();
+      xhr.open('GET', 'index.html', true);
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+          const statusDiv = document.getElementById('server-status');
+          if (xhr.status === 200) {
+            statusDiv.className = 'status online';
+            statusDiv.innerHTML = '<h2>✅ Servidor Online</h2><p>O servidor HTTP está rodando na porta 3000</p>';
+          } else {
+            statusDiv.className = 'status offline';
+            statusDiv.innerHTML = '<h2>❌ Servidor Offline</h2><p>Não foi possível conectar ao servidor na porta 3000</p>';
+          }
+        }
+      };
+      xhr.onerror = function() {
+        const statusDiv = document.getElementById('server-status');
+        statusDiv.className = 'status offline';
+        statusDiv.innerHTML = '<h2>❌ Servidor Offline</h2><p>Não foi possível conectar ao servidor na porta 3000</p>';
+      };
+      xhr.send();
+    }
+    
+    function testServer() {
+      const results = document.getElementById('results');
+      results.innerHTML = '<div class="info"><h3>Testando servidor...</h3></div>';
+      
+      const xhr = new XMLHttpRequest();
+      xhr.open('GET', 'index.html', true);
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+          if (xhr.status === 200) {
+            results.innerHTML = '<div class="info" style="border-left-color: #22c55e;"><h3>✅ Servidor Funcionando</h3><p>O servidor está respondendo corretamente na porta 3000</p></div>';
+          } else {
+            results.innerHTML = '<div class="info" style="border-left-color: #ef4444;"><h3>❌ Erro no Servidor</h3><p>Status: ' + xhr.status + '</p></div>';
+          }
+        }
+      };
+      xhr.onerror = function() {
+        results.innerHTML = '<div class="info" style="border-left-color: #ef4444;"><h3>❌ Erro de Conexão</h3><p>Não foi possível conectar ao servidor</p></div>';
+      };
+      xhr.send();
+    }
+    
+    function testCSS() {
+      const results = document.getElementById('results');
+      results.innerHTML = '<div class="info"><h3>Testando CSS do MuleRun...</h3></div>';
+      
+      const xhr = new XMLHttpRequest();
+      xhr.open('GET', 'index.css', true);
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+          if (xhr.status === 200) {
+            const css = xhr.responseText;
+            const hasMuleRunCSS = css.includes('mulerun');
+            
+            if (hasMuleRunCSS) {
+              const lines = css.split('\n').filter(line => line.includes('mulerun'));
+              results.innerHTML = '<div class="info" style="border-left-color: #22c55e;"><h3>✅ CSS do MuleRun Encontrado</h3><p>O CSS para esconder a marca d\'água está presente no index.css</p><pre>' + lines.join('\n') + '</pre></div>';
+            } else {
+              results.innerHTML = '<div class="info" style="border-left-color: #ef4444;"><h3>❌ CSS do MuleRun Não Encontrado</h3><p>O CSS para esconder a marca d\'água NÃO está presente no index.css</p></div>';
+            }
+          } else {
+            results.innerHTML = '<div class="info" style="border-left-color: #ef4444;"><h3>❌ Erro ao Carregar CSS</h3><p>Status: ' + xhr.status + '</p></div>';
+          }
+        }
+      };
+      xhr.onerror = function() {
+        results.innerHTML = '<div class="info" style="border-left-color: #ef4444;"><h3>❌ Erro de Conexão</h3><p>Não foi possível carregar o index.css</p></div>';
+      };
+      xhr.send();
+    }
+    
+    function testOnboarding() {
+      window.open('onboarding.html', '_blank');
+    }
+    
+    function openIndex() {
+      window.open('index.html', '_blank');
+    }
+    
+    // Verificar servidor ao carregar a página
+    checkServer();
+  </script>
+</body>
+</html>

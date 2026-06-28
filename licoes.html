@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#050508">
+<title>RimaLab — Lições</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="licoes.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main class="main" id="main-content"></main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="shared.js"></script>
+<script>
+let currentLesson = -1;
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!checkAuth()) return;
+  
+  document.getElementById('sidebar').innerHTML = `
+    <div class="sidebar-logo">🎤 Rima<span>Lab</span></div>
+    <div class="sidebar-user">
+      <div class="avatar">${(APP.user.name||'R')[0].toUpperCase()}</div>
+      <span>${APP.user.name||'Rapper'}</span>
+    </div>
+    <div class="sidebar-nav">
+      <a href="praticar.html" class="nav-item">🎤 Praticar</a>
+      <a href="licoes.html" class="nav-item active">📚 Lições</a>
+      <a href="feedback.html" class="nav-item">📊 Feedback</a>
+      <a href="progresso.html" class="nav-item">📈 Progresso</a>
+      <a href="perfil.html" class="nav-item">👤 Perfil</a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="index.html" class="nav-item">🏠 Início</a>
+    </div>
+  `;
+
+  renderLessons();
+});
+
+function renderLessons() {
+  const main = document.getElementById('main-content');
+  if (currentLesson >= 0) { renderLessonDetail(); return; }
+
+  const modules = {};
+  LESSONS.forEach((l,i) => { if (!modules[l.module]) modules[l.module]=[]; modules[l.module].push({...l,idx:i}); });
+
+  let html = `<div class="page-header"><div class="page-label">Curso Completo</div><h1>Lições</h1><p style="color:var(--text2)">Complete uma pra desbloquear a próxima.</p></div><div class="lessons-grid">`;
+
+  LESSONS.forEach((l,i) => {
+    const done = APP.completed.has(i);
+    const locked = i > 0 && !APP.completed.has(i-1) && !done;
+    const cls = done ? 'completed' : locked ? 'locked' : '';
+    const status = done ? '✅ Concluída' : locked ? '🔒 Bloqueada' : '○ Disponível';
+    html += `<div class="lesson-card ${cls}" onclick="${locked?'':`openLesson(${i})`}">
+      <div class="lc-num">${l.module} · Lição ${i+1}</div>
+      <h3>${l.title}</h3>
+      <p>${l.description}</p>
+      <div class="lc-status">${status}</div>
+    </div>`;
+  });
+
+  html += '</div>';
+  main.innerHTML = html;
+}
+
+function openLesson(i) { currentLesson = i; renderLessons(); }
+
+function renderLessonDetail() {
+  const l = LESSONS[currentLesson];
+  const done = APP.completed.has(currentLesson);
+  const main = document.getElementById('main-content');
+  main.innerHTML = `<div class="lesson-detail">
+    <button class="btn btn-ghost btn-sm" onclick="currentLesson=-1;renderLessons()" style="margin-bottom:1.5rem">← Voltar</button>
+    <span class="ld-tag">${l.module} · Lição ${currentLesson+1} · ${l.duration}</span>
+    <h1>${l.title}</h1>
+    <p style="color:var(--text2)">${l.description}</p>
+    <div class="ld-body">${l.html}</div>
+    <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="completeLesson(${currentLesson})">${done?'Próxima Lição →':'Concluir Lição ✓'}</button>
+      <a href="praticar.html" class="btn btn-ghost btn-sm">Praticar Agora</a>
+    </div>
+  </div>`;
+}
+
+function completeLesson(i) {
+  APP.completed.add(i);
+  saveState();
+  showToast('success','✅','Lição concluída!',`${LESSONS[i].title}`);
+  currentLesson = -1;
+  renderLessons();
+}
+
+function showToast(type, icon, title, msg) {
+  const existing = document.getElementById('toast');
+  if (existing) existing.remove();
+  const toast = document.createElement('div');
+  toast.id = 'toast';
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span class="toast-icon">${icon}</span><div class="toast-text"><h4>${title}</h4><p>${msg}</p></div>`;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 4500);
+}
+</script>
+</body>
+</html>

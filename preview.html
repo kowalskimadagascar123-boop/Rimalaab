@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RimaLab - Site Interativo</title>
+<style>
+body {
+  margin: 0;
+  padding: 40px;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  max-width: 800px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 1.3em;
+  color: #a0a0a0;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin: 40px 0;
+}
+
+.feature {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 30px;
+  transition: all 0.3s ease;
+}
+
+.feature:hover {
+  transform: translateY(-10px) scale(1.05);
+  border-color: #f97316;
+  box-shadow: 0 20px 40px rgba(249, 115, 22, 0.2);
+}
+
+.feature-icon {
+  font-size: 3em;
+  margin-bottom: 15px;
+}
+
+.feature h3 {
+  color: #f97316;
+  margin: 10px 0;
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 20px 50px;
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+  color: #000;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 1.2em;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+}
+
+.cta:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(249, 115, 22, 0.5);
+}
+
+.info {
+  margin-top: 60px;
+  padding: 30px;
+  background: rgba(249, 115, 22, 0.1);
+  border-radius: 15px;
+  border: 1px solid rgba(249, 115, 22, 0.3);
+}
+
+.info h2 {
+  color: #f97316;
+  margin-bottom: 20px;
+}
+
+.info ul {
+  text-align: left;
+  list-style: none;
+  padding: 0;
+}
+
+.info li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info li:before {
+  content: "🎤 ";
+  margin-right: 10px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎤 RimaLab</h1>
+  <p class="subtitle">
+    Site completamente renovado com experiência ultra interativa!<br>
+    Animações, efeitos 3D, partículas e muito mais.
+  </p>
+
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">✨</div>
+      <h3>Partículas Animadas</h3>
+      <p>30 partículas flutuantes criando ambiente imersivo</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🎯</div>
+      <h3>Efeitos 3D</h3>
+      <p>Cards reagem ao mouse com perspectiva 3D</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🌊</div>
+      <h3>Scroll Animado</h3>
+      <p>Seções aparecem suavemente ao scrollar</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💫</div>
+      <h3>Texto Dinâmico</h3>
+      <p>Palavras mudam automaticamente no hero</p>
+    </div>
+  </div>
+
+  <a href="index.html" class="cta">Ver Site Completo →</a>
+
+  <div class="info">
+    <h2>O que foi adicionado:</h2>
+    <ul>
+      <li>Background com gradiente animado</li>
+      <li>Partículas flutuantes (30 partículas)</li>
+      <li>Efeito 3D nos cards ao passar o mouse</li>
+      <li>Animações de scroll (fade-in-section)</li>
+      <li>Texto do hero muda entre: RIMAR, CRIAR, EVOLUIR, BRILHAR</li>
+      <li>Efeitos hover elaborados em todos os elementos</li>
+      <li>Micro-interações em botões e links</li>
+      <li>Animações de bounce, shake, float</li>
+      <li>Scrollbar customizada com gradiente</li>
+      <li>Efeitos de glow e ripple</li>
+      <li>Transições suaves em todos os elementos</li>
+      <li>Onboarding com 6 passos motivacionais</li>
+      <li>Perguntas sobre tempo de rima e nível</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

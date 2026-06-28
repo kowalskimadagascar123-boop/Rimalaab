@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Perfil - RimaLab</title>
+<link rel="stylesheet" href="perfil.css">
+</head>
+<body>
+
+<div class="profile-container">
+  <!-- Header do Perfil -->
+  <div class="profile-header">
+    <div class="profile-cover"></div>
+    <div class="profile-info">
+      <div class="profile-avatar-container">
+        <div class="profile-avatar" id="profile-avatar">🎤</div>
+        <button class="edit-avatar-btn" onclick="changeAvatar()">📷</button>
+      </div>
+      <h1 class="profile-name" id="profile-name">Carregando...</h1>
+      <p class="profile-tagline" id="profile-tagline">Rapper em evolução</p>
+      <div class="profile-level">
+        <span class="level-badge" id="level-badge">Nível 1</span>
+        <div class="xp-bar">
+          <div class="xp-fill" id="xp-fill" style="width: 0%"></div>
+        </div>
+        <span class="xp-text" id="xp-text">0/1000 XP</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats do Perfil -->
+  <div class="profile-stats">
+    <div class="stat-item">
+      <div class="stat-value" id="stat-rimas">0</div>
+      <div class="stat-label">Rimas Criadas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="stat-sessoes">0</div>
+      <div class="stat-label">Sessões</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="stat-licoes">0</div>
+      <div class="stat-label">Lições Completas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="stat-tempo">0h</div>
+      <div class="stat-label">Tempo Total</div>
+    </div>
+  </div>
+
+  <!-- Conquistas -->
+  <div class="profile-section">
+    <h2 class="section-title">🏆 Conquistas</h2>
+    <div class="achievements-grid" id="achievements-grid">
+      <!-- Conquistas serão carregadas via JS -->
+    </div>
+  </div>
+
+  <!-- Histórico Recente -->
+  <div class="profile-section">
+    <h2 class="section-title">📊 Histórico Recente</h2>
+    <div class="history-list" id="history-list">
+      <!-- Histórico será carregado via JS -->
+    </div>
+  </div>
+
+  <!-- Configurações -->
+  <div class="profile-section">
+    <h2 class="section-title">⚙️ Configurações</h2>
+    
+    <div class="settings-group">
+      <h3>Informações do Perfil</h3>
+      
+      <div class="setting-item">
+        <label for="edit-name">Nome de Artista</label>
+        <input type="text" id="edit-name" placeholder="Seu nome artístico">
+      </div>
+      
+      <div class="setting-item">
+        <label for="edit-tagline">Tagline</label>
+        <input type="text" id="edit-tagline" placeholder="Uma frase sobre você" maxlength="50">
+      </div>
+      
+      <div class="setting-item">
+        <label for="edit-bio">Bio</label>
+        <textarea id="edit-bio" placeholder="Conte um pouco sobre você..." maxlength="200"></textarea>
+      </div>
+      
+      <div class="setting-item">
+        <label for="edit-style">Estilo Favorito</label>
+        <select id="edit-style">
+          <option value="boom-bap">Boom Bap</option>
+          <option value="trap">Trap</option>
+          <option value="drill">Drill</option>
+          <option value="lofi">Lo-Fi</option>
+          <option value="oldschool">Old School</option>
+          <option value="todos">Todos</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <h3>Privacidade</h3>
+      
+      <div class="setting-item privacy-toggle">
+        <div>
+          <label for="profile-public">Perfil Público</label>
+          <p class="setting-description">Se ativado, outros usuários podem ver seu perfil e histórico</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="profile-public" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      
+      <div class="setting-item privacy-toggle">
+        <div>
+          <label for="show-history">Mostrar Histórico</label>
+          <p class="setting-description">Exibir suas rimas e conquistas no perfil</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="show-history" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      
+      <div class="setting-item privacy-toggle">
+        <div>
+          <label for="show-stats">Mostrar Estatísticas</label>
+          <p class="setting-description">Exibir suas estatísticas no perfil</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="show-stats" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="settings-actions">
+      <button class="btn-save" onclick="saveProfile()">💾 Salvar Alterações</button>
+      <button class="btn-reset" onclick="resetProfile()">🔄 Resetar Perfil</button>
+    </div>
+  </div>
+
+  <!-- Navegação -->
+  <div class="profile-nav">
+    <a href="praticar.html" class="nav-btn">🎤 Praticar</a>
+    <a href="licoes.html" class="nav-btn">📚 Lições</a>
+    <a href="index.html" class="nav-btn">🏠 Início</a>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="shared.js"></script>
+<script>
+// Avatares disponíveis
+const AVATARS = ['🎤', '🎵', '🎶', '🎸', '🥁', '🎹', '🎺', '🎻', '🎷', '🎧', '👑', '⭐', '🔥', '💎', '🌟', '🎭'];
+
+// Conquistas disponíveis
+const ACHIEVEMENTS = [
+  { id: 'first_rhyme', name: 'Primeira Rima', desc: 'Crie sua primeira rima', icon: '🎤', requirement: { type: 'rimas', value: 1 } },
+  { id: 'rhyme_master', name: 'Mestre das Rimas', desc: 'Crie 50 rimas', icon: '👑', requirement: { type: 'rimas', value: 50 } },
+  { id: 'first_session', name: 'Iniciante', desc: 'Complete sua primeira sessão', icon: '🌱', requirement: { type: 'sessoes', value: 1 } },
+  { id: 'dedicated', name: 'Dedicado', desc: 'Complete 10 sessões', icon: '🔥', requirement: { type: 'sessoes', value: 10 } },
+  { id: 'lesson_1', name: 'Aluno Aplicado', desc: 'Complete sua primeira lição', icon: '📚', requirement: { type: 'licoes', value: 1 } },
+  { id: 'lesson_all', name: 'Graduado', desc: 'Complete todas as lições', icon: '🎓', requirement: { type: 'licoes', value: 6 } },
+  { id: 'time_1h', name: 'Comprometido', desc: 'Pratique por 1 hora', icon: '⏰', requirement: { type: 'tempo', value: 60 } },
+  { id: 'time_10h', name: 'Veterano', desc: 'Pratique por 10 horas', icon: '🏆', requirement: { type: 'tempo', value: 600 } }
+];
+
+// Carregar perfil ao iniciar
+document.addEventListener('DOMContentLoaded', () => {
+  if (!checkAuth()) return;
+  loadProfile();
+  loadAchievements();
+  loadHistory();
+});
+
+function loadProfile() {
+  const profile = getProfile();
+  
+  // Atualizar UI
+  document.getElementById('profile-avatar').textContent = profile.avatar || '🎤';
+  document.getElementById('profile-name').textContent = profile.name || 'Rapper';
+  document.getElementById('profile-tagline').textContent = profile.tagline || 'Rapper em evolução';
+  
+  // Atualizar nível e XP
+  const level = calculateLevel(profile.xp || 0);
+  document.getElementById('level-badge').textContent = `Nível ${level.level}`;
+  document.getElementById('xp-fill').style.width = `${level.progress}%`;
+  document.getElementById('xp-text').textContent = `${level.currentXp}/${level.nextXp} XP`;
+  
+  // Atualizar stats
+  document.getElementById('stat-rimas').textContent = profile.stats.rimas || 0;
+  document.getElementById('stat-sessoes').textContent = profile.stats.sessoes || 0;
+  document.getElementById('stat-licoes').textContent = profile.stats.licoes || 0;
+  document.getElementById('stat-tempo').textContent = formatTime(profile.stats.tempo || 0);
+  
+  // Atualizar campos de edição
+  document.getElementById('edit-name').value = profile.name || '';
+  document.getElementById('edit-tagline').value = profile.tagline || '';
+  document.getElementById('edit-bio').value = profile.bio || '';
+  document.getElementById('edit-style').value = profile.style || 'boom-bap';
+  
+  // Atualizar toggles de privacidade
+  document.getElementById('profile-public').checked = profile.privacy.public !== false;
+  document.getElementById('show-history').checked = profile.privacy.showHistory !== false;
+  document.getElementById('show-stats').checked = profile.privacy.showStats !== false;
+}
+
+function loadAchievements() {
+  const profile = getProfile();
+  const grid = document.getElementById('achievements-grid');
+  
+  grid.innerHTML = ACHIEVEMENTS.map(achievement => {
+    const unlocked = checkAchievement(achievement, profile);
+    return `
+      <div class="achievement-card ${unlocked ? 'unlocked' : 'locked'}">
+        <div class="achievement-icon">${achievement.icon}</div>
+        <div class="achievement-info">
+          <h4>${achievement.name}</h4>
+          <p>${achievement.desc}</p>
+        </div>
+        ${unlocked ? '<div class="achievement-check">✓</div>' : '<div class="achievement-lock">🔒</div>'}
+      </div>
+    `;
+  }).join('');
+}
+
+function loadHistory() {
+  const profile = getProfile();
+  const history = profile.history || [];
+  const list = document.getElementById('history-list');
+  
+  if (history.length === 0) {
+    list.innerHTML = '<p class="empty-message">Nenhuma atividade ainda. Comece a praticar!</p>';
+    return;
+  }
+  
+  list.innerHTML = history.slice(0, 10).map(item => `
+    <div class="history-item">
+      <div class="history-icon">${item.icon}</div>
+      <div class="history-info">
+        <h4>${item.title}</h4>
+        <p>${item.description}</p>
+        <span class="history-date">${formatDate(item.date)}</span>
+      </div>
+      ${item.score ? `<div class="history-score">${item.score}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function changeAvatar() {
+  const profile = getProfile();
+  const currentIndex = AVATARS.indexOf(profile.avatar || '🎤');
+  const nextIndex = (currentIndex + 1) % AVATARS.length;
+  
+  profile.avatar = AVATARS[nextIndex];
+  saveProfileData(profile);
+  
+  document.getElementById('profile-avatar').textContent = profile.avatar;
+  showToast('success', '📷', 'Avatar alterado!');
+}
+
+function saveProfile() {
+  const profile = getProfile();
+  
+  // Atualizar dados
+  profile.name = document.getElementById('edit-name').value.trim() || 'Rapper';
+  profile.tagline = document.getElementById('edit-tagline').value.trim() || 'Rapper em evolução';
+  profile.bio = document.getElementById('edit-bio').value.trim();
+  profile.style = document.getElementById('edit-style').value;
+  
+  // Atualizar privacidade
+  profile.privacy.public = document.getElementById('profile-public').checked;
+  profile.privacy.showHistory = document.getElementById('show-history').checked;
+  profile.privacy.showStats = document.getElementById('show-stats').checked;
+  
+  saveProfileData(profile);
+  loadProfile();
+  
+  showToast('success', '💾', 'Perfil salvo com sucesso!');
+}
+
+function resetProfile() {
+  if (!confirm('Tem certeza que deseja resetar seu perfil? Isso não pode ser desfeito!')) {
+    return;
+  }
+  
+  localStorage.removeItem('rimalab-profile');
+  
+  const profile = {
+    name: APP.user.name || 'Rapper',
+    avatar: '🎤',
+    tagline: 'Rapper em evolução',
+    bio: '',
+    style: APP.user.style || 'boom-bap',
+    xp: 0,
+    stats: {
+      rimas: 0,
+      sessoes: 0,
+      licoes: 0,
+      tempo: 0
+    },
+    history: [],
+    privacy: {
+      public: true,
+      showHistory: true,
+      showStats: true
+    },
+    createdAt: Date.now()
+  };
+  
+  saveProfileData(profile);
+  loadProfile();
+  loadAchievements();
+  loadHistory();
+  
+  showToast('success', '🔄', 'Perfil resetado!');
+}
+
+function getProfile() {
+  const saved = localStorage.getItem('rimalab-profile');
+  if (saved) {
+    return JSON.parse(saved);
+  }
+  
+  // Criar perfil padrão
+  const profile = {
+    name: APP.user.name || 'Rapper',
+    avatar: '🎤',
+    tagline: 'Rapper em evolução',
+    bio: '',
+    style: APP.user.style || 'boom-bap',
+    xp: 0,
+    stats: {
+      rimas: 0,
+      sessoes: 0,
+      licoes: 0,
+      tempo: 0
+    },
+    history: [],
+    privacy: {
+      public: true,
+      showHistory: true,
+      showStats: true
+    },
+    createdAt: Date.now()
+  };
+  
+  saveProfileData(profile);
+  return profile;
+}
+
+function saveProfileData(profile) {
+  localStorage.setItem('rimalab-profile', JSON.stringify(profile));
+}
+
+function calculateLevel(xp) {
+  const level = Math.floor(xp / 1000) + 1;
+  const currentXp = xp % 1000;
+  const nextXp = 1000;
+  const progress = (currentXp / nextXp) * 100;
+  
+  return { level, currentXp, nextXp, progress };
+}
+
+function checkAchievement(achievement, profile) {
+  const { type, value } = achievement.requirement;
+  return profile.stats[type] >= value;
+}
+
+function formatTime(minutes) {
+  if (minutes < 60) return `${minutes}min`;
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  return mins > 0 ? `${hours}h ${mins}min` : `${hours}h`;
+}
+
+function formatDate(timestamp) {
+  const date = new Date(timestamp);
+  const now = new Date();
+  const diff = now - date;
+  
+  if (diff < 60000) return 'Agora mesmo';
+  if (diff < 3600000) return `${Math.floor(diff / 60000)}min atrás`;
+  if (diff < 86400000) return `${Math.floor(diff / 3600000)}h atrás`;
+  if (diff < 604800000) return `${Math.floor(diff / 86400000)}d atrás`;
+  
+  return date.toLocaleDateString('pt-BR');
+}
+
+function showToast(type, icon, title, msg = '') {
+  const toast = document.getElementById('toast');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `
+    <span class="toast-icon">${icon}</span>
+    <div class="toast-text">
+      <h4>${title}</h4>
+      ${msg ? `<p>${msg}</p>` : ''}
+    </div>
+  `;
+  
+  setTimeout(() => {
+    toast.className = 'toast hidden';
+  }, 3000);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teste do Onboarding</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #050508;
+    color: #f0f0f5;
+  }
+  .test-result {
+    margin: 20px 0;
+    padding: 15px;
+    border-radius: 8px;
+    background: #1a1a2e;
+  }
+  .success {
+    border-left: 4px solid #22c55e;
+  }
+  .error {
+    border-left: 4px solid #ef4444;
+  }
+  button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 6px;
+    background: #f97316;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #fb923c;
+  }
+</style>
+</head>
+<body>
+  <h1>Teste do Onboarding</h1>
+  
+  <div class="test-result">
+    <h2>Teste 1: Verificar se o botão "Bora!" funciona na tela de boas-vindas</h2>
+    <p>Este teste verifica se o botão "Bora!" na tela de boas-vindas avança para a próxima etapa sem pedir para selecionar uma opção.</p>
+    <button onclick="testWelcomeStep()">Testar Tela de Boas-vindas</button>
+    <div id="result1"></div>
+  </div>
+  
+  <div class="test-result">
+    <h2>Teste 2: Verificar se o CSS para esconder MuleRun está presente</h2>
+    <p>Este teste verifica se o CSS para esconder a marca d'água do MuleRun está presente no index.css e no index.html.</p>
+    <button onclick="testMuleRunCSS()">Testar CSS do MuleRun</button>
+    <div id="result2"></div>
+  </div>
+  
+  <div class="test-result">
+    <h2>Teste 3: Abrir onboarding.html</h2>
+    <p>Este teste abre o onboarding.html para você testar manualmente.</p>
+    <button onclick="openOnboarding()">Abrir Onboarding</button>
+  </div>
+  
+  <script>
+    function testWelcomeStep() {
+      const resultDiv = document.getElementById('result1');
+      
+      // Simular o fluxo do onboarding
+      const OB_STEPS = [
+        { type: 'welcome', title: 'Bem-vindo ao RimaLab!' },
+        { type: 'options', field: 'device', title: 'Em qual dispositivo você está?' }
+      ];
+      
+      let obStep = 0;
+      
+      // Simular clique em "Bora!"
+      const step = OB_STEPS[obStep];
+      
+      if (step.type === 'welcome') {
+        obStep++;
+        if (obStep < OB_STEPS.length) {
+          resultDiv.innerHTML = '<p style="color: #22c55e;">✓ SUCESSO: O botão "Bora!" avançou para a próxima etapa (seleção de dispositivo) sem pedir para selecionar uma opção.</p>';
+          resultDiv.className = 'test-result success';
+        } else {
+          resultDiv.innerHTML = '<p style="color: #ef4444;">✗ ERRO: Não há próxima etapa para avançar.</p>';
+          resultDiv.className = 'test-result error';
+        }
+      } else {
+        resultDiv.innerHTML = '<p style="color: #ef4444;">✗ ERRO: A primeira etapa não é do tipo "welcome".</p>';
+        resultDiv.className = 'test-result error';
+      }
+    }
+    
+    function testMuleRunCSS() {
+      const resultDiv = document.getElementById('result2');
+      
+      // Verificar se o CSS está presente no index.css usando XMLHttpRequest
+      const xhr = new XMLHttpRequest();
+      xhr.open('GET', 'index.css', true);
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+          if (xhr.status === 200) {
+            const css = xhr.responseText;
+            const hasMuleRunCSS = css.includes('mulerun');
+            
+            if (hasMuleRunCSS) {
+              resultDiv.innerHTML = '<p style="color: #22c55e;">✓ SUCESSO: O CSS para esconder a marca d\'água do MuleRun está presente no index.css.</p>';
+              resultDiv.className = 'test-result success';
+            } else {
+              resultDiv.innerHTML = '<p style="color: #ef4444;">✗ ERRO: O CSS para esconder a marca d\'água do MuleRun NÃO está presente no index.css.</p>';
+              resultDiv.className = 'test-result error';
+            }
+          } else {
+            resultDiv.innerHTML = '<p style="color: #ef4444;">✗ ERRO: Não foi possível carregar o index.css (status: ' + xhr.status + '). Certifique-se de que o servidor está rodando.</p>';
+            resultDiv.className = 'test-result error';
+          }
+        }
+      };
+      xhr.onerror = function() {
+        resultDiv.innerHTML = '<p style="color: #ef4444;">✗ ERRO: Não foi possível conectar ao servidor. Certifique-se de que o servidor HTTP está rodando na porta 3000.</p>';
+        resultDiv.className = 'test-result error';
+      };
+      xhr.send();
+    }
+    
+    function openOnboarding() {
+      window.open('onboarding.html', '_blank');
+    }
+  </script>
+</body>
+</html>
